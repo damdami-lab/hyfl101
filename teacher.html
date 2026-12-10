@@ -413,14 +413,14 @@
 
 <!-- ════════════ 로그인 화면 ════════════ -->
 <div class="login-screen" id="loginScreen">
-  <div class="login-card">
+  <form class="login-card" onsubmit="event.preventDefault(); login()">
     <p class="teacher-login-school">한영외국어고등학교</p>
     <h1>1학년 1반 담임 페이지</h1>
     <label for="pwInput">담임 비밀번호</label>
-    <input class="pw-input" type="password" id="pwInput" autocomplete="current-password" onkeydown="if(event.key==='Enter') login()" />
-    <button class="login-btn" type="button" onclick="login()">로그인</button>
+    <input class="pw-input" type="password" id="pwInput" autocomplete="current-password" required maxlength="256" />
+    <button class="login-btn" id="teacherLoginButton" type="submit">로그인</button>
     <div class="login-error" id="loginError" role="status"></div>
-  </div>
+  </form>
 </div>
 
 <!-- ════════════ 메인 (로그인 후) ════════════ -->
@@ -891,9 +891,6 @@
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFodmJiY3RreWJlZ256cHh5ZWZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMDY3NjIsImV4cCI6MjA4ODY4Mjc2Mn0.vTPkS2haiL_SnRuk5st3kZ7iBnveM65oKe2plQvtS3w'
   );
 
-  // ⚠️ 비밀번호를 여기서 바꾸세요!
-  const TEACHER_PASSWORD = 'teacher1234';
-
   let allSlots = [];
 
   function showToast(msg) {
@@ -903,21 +900,41 @@
   }
 
   // ── 로그인 ──
-  function login() {
-    const pw = document.getElementById('pwInput').value;
+  async function login() {
     const input = document.getElementById('pwInput');
+    const button = document.getElementById('teacherLoginButton');
     const err = document.getElementById('loginError');
-    if (pw === TEACHER_PASSWORD) {
+    if (button.disabled) return;
+
+    button.disabled = true;
+    button.textContent = '확인 중…';
+    err.textContent = '';
+    const password = input.value;
+    input.value = '';
+    try {
+      const response = await fetch('/api/teacher-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (response.status === 401) {
+        input.classList.add('error');
+        err.textContent = '비밀번호가 틀렸어요.';
+        input.focus();
+        setTimeout(() => input.classList.remove('error'), 450);
+        return;
+      }
+      if (!response.ok || !(await response.json()).ok) throw new Error('Login unavailable');
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('mainNav').style.display = 'flex';
       document.getElementById('mainContent').classList.add('visible');
-      input.value = '';
       showTab('home');
-    } else {
-      input.classList.add('error');
-      input.value = '';
-      err.textContent = '비밀번호가 틀렸어요';
-      setTimeout(() => { input.classList.remove('error'); err.textContent = ''; }, 1500);
+    } catch {
+      err.textContent = '로그인에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    } finally {
+      button.disabled = false;
+      button.textContent = '로그인';
     }
   }
 
