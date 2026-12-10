@@ -231,3 +231,16 @@
   .teacher-home-grid-submissions .teacher-shortcut-feature { grid-column: 1 / -1; }
   .teacher-inline-actions { gap: 6px; }
 }
+
+.teacher-legacy-post {
+  margin: 0 0 8px;
+  padding: 6px 13px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.teacher-legacy-post summary { cursor: pointer; font-weight: 700; padding: 7px 0; }
+.teacher-archive-attachments { margin: 20px 0 0; }
+.teacher-archive-attachments h3 { font-size: 1rem; }
+.teacher-archive-attachments ul { padding-left: 20px; }
+.teacher-archive-attachments li { margin: 6px 0; }
+.teacher-archive-attachments a { color: var(--primary); }

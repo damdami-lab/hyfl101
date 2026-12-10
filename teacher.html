@@ -407,7 +407,7 @@
     
   </style>
   <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
-  <link rel="stylesheet" href="/assets/teacher-home.css" />
+  <link rel="stylesheet" href="/assets/teacher-home.css?v=2" />
 </head>
 <body class="teacher-site">
 
@@ -505,12 +505,32 @@
         <div class="section-top"><h2>기존 기록</h2></div>
         <div class="teacher-home-grid teacher-home-grid-archive">
           <button class="teacher-shortcut" type="button" onclick="showTab('activity')"><strong>기존 자율활동</strong><span>클래스 저널·체인지 메이커 공지, 과제, 제출물, 활동 기록</span></button>
+          <button class="teacher-shortcut" type="button" onclick="showTab('legacy-posts')"><strong>예전 학급 공지·게시판</strong><span>저장된 글과 공지 첨부파일</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('dashboard')"><strong>학생별 기록</strong><span>학생 현황과 선생님이 남긴 상담 기록</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('planner')"><strong>플래너</strong><span>학생 플래너와 담임 피드백</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('suggest')"><strong>건의사항</strong><span>학생들이 남긴 건의 내용</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('stats')"><strong>통계</strong><span>건의·상담 현황</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('settings')"><strong>사이트 설정</strong><span>학생 홈 대문 사진</span></button>
         </div>
+      </div>
+    </div>
+
+    <div class="page-content" id="page-legacy-posts">
+      <div class="page-fullwrap">
+        <div class="section-top"><h2>예전 학급 공지·게시판</h2></div>
+        <div class="class-submission-options" role="group" aria-label="이전 글 종류">
+          <button type="button" data-legacy-posts="notices" aria-pressed="true" onclick="loadLegacyPosts('notices')">학급 공지</button>
+          <button type="button" data-legacy-posts="board_posts" aria-pressed="false" onclick="loadLegacyPosts('board_posts')">게시판 글</button>
+        </div>
+        <p id="legacyPostStatus" class="teacher-list-status" role="status"></p>
+        <div id="legacyPostList"></div>
+        <button type="button" class="refresh-btn teacher-more" id="legacyPostMore" onclick="loadLegacyPosts(undefined, true)" hidden>글 더 보기</button>
+        <section class="teacher-archive-records teacher-archive-attachments" id="legacyNoticeAttachments">
+          <h3>보관된 공지 첨부파일</h3>
+          <p id="legacyAttachmentStatus" class="teacher-list-status" role="status"></p>
+          <ul id="legacyAttachmentList"></ul>
+          <button type="button" class="refresh-btn teacher-more" id="legacyAttachmentMore" onclick="loadLegacyNoticeAttachments(true)" hidden>파일 더 보기</button>
+        </section>
       </div>
     </div>
 
@@ -913,7 +933,7 @@
     const page = document.getElementById('page-' + name);
     if (!page) return;
     document.querySelectorAll('.page-content').forEach(p => p.classList.toggle('active', p === page));
-    const archiveSections = ['dashboard', 'suggest', 'activity', 'planner', 'stats', 'settings'];
+    const archiveSections = ['dashboard', 'suggest', 'activity', 'legacy-posts', 'planner', 'stats', 'settings'];
     const navName = archiveSections.includes(name) ? 'archive' : name;
     document.querySelectorAll('.nav-tab').forEach(tab => {
       const active = tab.id === 'tab-' + navName;
@@ -929,6 +949,7 @@
     if (name === 'dashboard') renderStudentDashboard();
     if (name === 'suggest') loadSuggestions();
     if (name === 'activity') switchActNoticeTab(currentActNoticeTab);
+    if (name === 'legacy-posts') loadLegacyPosts('notices');
     if (name === 'slots') loadSlots();
     if (name === 'photos') loadTeacherPhotos();
     if (name === 'classics') loadClassicsAdmin();
@@ -2529,6 +2550,6 @@ async function uploadCoverPhoto(file) {
   loadCoverPreview();
 }
 </script>
-<script defer src="/assets/teacher-home.js"></script>
+<script defer src="/assets/teacher-home.js?v=2"></script>
 </body>
 </html>
