@@ -84,8 +84,13 @@
   max-width: var(--teacher-width);
   margin: auto;
   padding: clamp(24px, 4vw, 54px) var(--teacher-gutter);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
 }
-.teacher-hero-inner::before {
+.teacher-hero-title::before {
   content: '';
   display: block;
   width: 30px;
@@ -124,6 +129,16 @@
 .teacher-shortcut-feature { color: var(--teacher-cream); background: #293b32; border-color: #293b32; }
 .teacher-shortcut-feature span { color: #dbe3da; }
 .teacher-shortcut-feature:hover { background: #354b3e; border-color: #354b3e; }
+.teacher-shortcut.teacher-db-shortcut {
+  min-height: 0;
+  padding: 11px 14px;
+  background: #28352e;
+  border-color: #77867a;
+  color: var(--teacher-cream);
+}
+.teacher-db-shortcut span { color: var(--teacher-quiet); }
+.teacher-shortcut.teacher-db-shortcut:hover { background: #354b3e; border-color: var(--teacher-gold); }
+.teacher-site .teacher-db-shortcut:focus-visible { outline-color: var(--teacher-gold); }
 
 .teacher-inline-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .teacher-inline-actions a { color: var(--primary); font-size: .85rem; }
