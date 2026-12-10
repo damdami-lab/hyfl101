@@ -737,8 +737,12 @@
   <div class="page-fullwrap">
     <div class="section-top">
       <h3>📖 고전깊이읽기 과제 관리</h3>
-      <button class="refresh-btn" onclick="loadClassicsAdmin()">🔄 새로고침</button>
+      <div class="teacher-inline-actions">
+        <button type="button" class="refresh-btn" onclick="window.downloadClassActivity('classics', this, document.getElementById('classicsExportStatus'))">고전 깊이 읽기 엑셀 다운로드</button>
+        <button class="refresh-btn" onclick="loadClassicsAdmin()">🔄 새로고침</button>
+      </div>
     </div>
+    <p id="classicsExportStatus" class="teacher-list-status" role="status" hidden></p>
 
     <!-- 과제 등록 폼 -->
     <div class="slot-form-card" style="margin-bottom:28px">
@@ -2607,5 +2611,6 @@ async function uploadCoverPhoto(file) {
   restoreTeacherSession();
 </script>
 <script defer src="/assets/teacher-home.js?v=2"></script>
+<script defer src="/assets/class-activity-download.js"></script>
 </body>
 </html>
