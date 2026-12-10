@@ -408,7 +408,7 @@
   </style>
   <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
   <link rel="stylesheet" href="/assets/teacher-home.css?v=3" />
-  <link rel="stylesheet" href="/assets/teacher-dashboard.css" />
+  <link rel="stylesheet" href="/assets/teacher-dashboard.css?v=2" />
 </head>
 <body class="teacher-site">
 
@@ -487,7 +487,39 @@
 
         <section class="dashboard-card dashboard-students" aria-labelledby="dashboardStudentsTitle">
           <div class="dashboard-student-heading">
-            <h2 id="dashboardStudentsTitle">학생별 기록 DB</h2>
+            <h2 id="dashboardStudentsTitle">학생별 제출 현황</h2>
+            <div class="dashboard-status-controls">
+              <label for="dashboardStatusFilter">보기</label>
+              <select id="dashboardStatusFilter" class="slot-input">
+                <option value="all">전체 학생</option>
+                <option value="missing">미제출 항목이 있는 학생</option>
+                <option value="autonomy">자율활동 미제출</option>
+                <option value="career">진로활동 미제출</option>
+                <option value="classics">고전 깊이 읽기 미제출</option>
+                <option value="journal">클래스 저널 미제출</option>
+                <optgroup id="dashboardClassicsOptions" label="차시별 미제출" hidden></optgroup>
+              </select>
+              <button type="button" id="dashboardStatusRefresh" class="dashboard-text-button">현황 새로고침</button>
+            </div>
+          </div>
+          <p id="dashboardStatusMessage" class="teacher-list-status" role="status"></p>
+          <div class="dashboard-status-scroll" role="region" aria-labelledby="dashboardStudentsTitle" tabindex="0">
+            <table class="dashboard-status-table">
+              <thead>
+                <tr>
+                  <th scope="col">학생</th>
+                  <th scope="col">자율활동 <small data-missing-count="autonomy"></small></th>
+                  <th scope="col">진로활동 <small data-missing-count="career"></small></th>
+                  <th scope="col">고전 깊이 읽기 <small data-missing-count="classics"></small></th>
+                  <th scope="col">클래스 저널 <small data-missing-count="journal"></small></th>
+                </tr>
+              </thead>
+              <tbody id="dashboardRoster"></tbody>
+            </table>
+          </div>
+
+          <div class="dashboard-student-heading dashboard-detail-heading">
+            <h2>학생별 기록 DB</h2>
             <div class="dashboard-student-select">
               <label for="dashboardStudent">학생 선택</label>
               <select id="dashboardStudent" class="slot-input">
@@ -495,11 +527,8 @@
               </select>
             </div>
           </div>
-          <div class="dashboard-workspace">
-            <div id="dashboardRoster" class="dashboard-roster" role="group" aria-label="학생 명렬"></div>
-            <div id="dashContent">
-              <p class="dashboard-empty">학생을 선택하면 기본사항과 과제별 제출 내용을 볼 수 있어요.</p>
-            </div>
+          <div id="dashContent">
+            <p class="dashboard-empty">학생 이름을 누르면 기본사항과 제출 내용을 볼 수 있어요.</p>
           </div>
         </section>
       </div>
@@ -989,6 +1018,7 @@
     setTeacherMenu(false);
     document.getElementById('mainContentArea').scrollTop = 0;
 
+    if (name === 'home') window.loadDashboardSubmissionStatus?.();
     if (name === 'suggest') loadSuggestions();
     if (name === 'activity') switchActNoticeTab(currentActNoticeTab);
     if (name === 'legacy-posts') loadLegacyPosts('notices');
@@ -1020,7 +1050,7 @@
       <div class="dashboard-student-profile">
         <div>
           <p>${num}</p>
-          <h3>${name}</h3>
+          <h3 id="dashboardSelectedStudent" tabindex="-1">${name}</h3>
         </div>
         <button class="dash-reset-pw-btn" onclick="dashResetPw()">🔄 비밀번호 초기화</button>
       </div>
@@ -2565,6 +2595,7 @@ async function uploadCoverPhoto(file) {
 <script defer src="/assets/teacher-home.js?v=2"></script>
 <script defer src="/assets/class-activity-download.js"></script>
 <script defer src="/assets/class-activity-groups.js"></script>
-<script defer src="/assets/teacher-dashboard.js"></script>
+<script defer src="/assets/teacher-submission-status.js"></script>
+<script defer src="/assets/teacher-dashboard.js?v=2"></script>
 </body>
 </html>

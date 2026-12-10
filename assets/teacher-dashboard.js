@@ -1,6 +1,7 @@
 (() => {
   const studentPicker = document.getElementById('dashboardStudent');
-  const roster = document.getElementById('dashboardRoster');
+  const classStatus = window.createDashboardSubmissionStatus(STUDENTS, selectStudentFromTable);
+  window.loadDashboardSubmissionStatus = classStatus.load;
   const assignment = document.getElementById('dashboardAssignment');
   const assignmentForm = document.getElementById('dashboardAssignmentForm');
   const assignmentStatus = document.getElementById('dashboardAssignmentStatus');
@@ -199,15 +200,13 @@
   function showStudent(num) {
     const student = STUDENTS.find(candidate => candidate.num === num);
     studentPicker.value = student?.num ?? '';
-    roster.querySelectorAll('button').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.value === num));
-    });
+    classStatus.selectStudent(num);
     if (!student) {
       activityRequest?.abort();
       refreshSelectedStudent = undefined;
       dashStudent = null;
       document.getElementById('dashContent').replaceChildren(
-        element('p', '학생을 선택하면 기본사항과 과제별 제출 내용을 볼 수 있어요.', 'dashboard-empty'),
+        element('p', '학생 이름을 누르면 기본사항과 제출 내용을 볼 수 있어요.', 'dashboard-empty'),
       );
       return;
     }
@@ -234,16 +233,13 @@
     refreshSelectedStudent();
   }
 
+  function selectStudentFromTable(num) {
+    showStudent(num);
+    document.getElementById('dashboardSelectedStudent')?.focus();
+  }
+
   for (const student of STUDENTS) {
-    const option = new Option(`${student.name} · ${student.num}`, student.num);
-    studentPicker.add(option);
-    const button = element('button');
-    button.type = 'button';
-    button.value = student.num;
-    button.setAttribute('aria-pressed', 'false');
-    button.append(element('span', student.name), element('span', student.num));
-    button.addEventListener('click', () => showStudent(student.num));
-    roster.append(button);
+    studentPicker.add(new Option(`${student.name} · ${student.num}`, student.num));
   }
   studentPicker.addEventListener('change', () => showStudent(studentPicker.value));
   studentPicker.value = '';
@@ -295,6 +291,7 @@
       assignment.open = false;
       status(assignmentStatus, '고전 깊이 읽기 과제가 학생 페이지에 등록됐어요.');
       refreshSelectedStudent?.();
+      classStatus.load(true);
     } catch {
       status(assignmentStatus, '등록 여부를 확인하지 못했어요. 등록된 과제 목록을 확인해 주세요.', true);
     } finally {

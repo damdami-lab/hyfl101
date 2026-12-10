@@ -19,7 +19,6 @@
 }
 .dashboard-export-buttons button,
 .dashboard-assignments summary,
-.dashboard-roster button,
 .dashboard-submission-filters button {
   background: #f5f5ed;
   border: 1px solid var(--border);
@@ -36,7 +35,6 @@
 }
 .dashboard-export-buttons button:hover,
 .dashboard-assignments summary:hover,
-.dashboard-roster button:hover,
 .dashboard-submission-filters button:hover { background: var(--primary-pale); }
 .dashboard-assignments summary { display: list-item; }
 .dashboard-assignments details[open] summary { margin-bottom: 12px; }
@@ -68,16 +66,50 @@
 .dashboard-student-select { display: flex; gap: 8px; align-items: center; }
 .dashboard-student-select label { flex: none; }
 .dashboard-student-select select { min-width: 146px; }
-.dashboard-workspace { min-width: 0; display: grid; grid-template-columns: minmax(125px, 175px) minmax(0, 1fr); gap: 15px; align-items: start; }
-.dashboard-roster { max-height: min(65vh, 520px); display: grid; gap: 5px; overflow-y: auto; padding-right: 5px; }
-.dashboard-roster button { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
-.dashboard-roster button span:last-child { color: var(--text-muted); font-size: .72rem; }
-.dashboard-roster button[aria-pressed="true"], .dashboard-submission-filters button[aria-pressed="true"] {
+.dashboard-submission-filters button[aria-pressed="true"] {
   background: #293b32;
   color: #fcfaef;
   border-color: #293b32;
 }
-.dashboard-roster button[aria-pressed="true"] span:last-child { color: #e0e7df; }
+.dashboard-status-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.dashboard-status-controls label { color: var(--primary); font-size: .79rem; font-weight: 700; }
+.dashboard-status-controls select { width: auto; min-width: 0; max-width: min(44vw, 250px); }
+#dashboardStatusMessage { margin: 0 0 8px; }
+.dashboard-status-scroll { max-height: min(54vh, 470px); overflow: auto; border: 1px solid var(--border); }
+.dashboard-status-scroll:focus-visible { outline: 2px solid #526f5c; outline-offset: 2px; }
+.dashboard-status-table {
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 305px;
+  width: 100%;
+  text-align: center;
+  font-size: .83rem;
+}
+.dashboard-status-table th, .dashboard-status-table td { padding: 6px; border-bottom: 1px solid var(--border); }
+.dashboard-status-table thead th { position: sticky; top: 0; z-index: 2; background: #293b32; color: #fcfaef; }
+.dashboard-status-table thead th:first-child { left: 0; z-index: 3; width: 21%; text-align: left; padding-left: 10px; }
+.dashboard-status-table thead small { display: block; font-size: .7rem; color: #dce7dd; font-weight: 400; }
+.dashboard-status-table tbody th { position: sticky; left: 0; z-index: 1; text-align: left; background: var(--card); }
+.dashboard-status-table tbody tr:nth-child(even) > * { background: #f3f4ee; }
+.dashboard-status-table tbody tr:last-child > * { border-bottom: 0; }
+.dashboard-status-student {
+  display: grid; gap: 1px; width: 100%; padding: 3px 4px; background: none;
+  border: 0; border-radius: 3px; text-align: left; font: inherit; font-weight: 800; color: var(--primary); cursor: pointer;
+}
+.dashboard-status-student:hover { text-decoration: underline; text-underline-offset: 2px; }
+.dashboard-status-student[aria-current="true"] { background: var(--primary-pale); }
+.dashboard-status-student small { color: var(--text-muted); font-size: .68rem; font-weight: 400; }
+.dashboard-status-badge {
+  display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: .73rem; font-weight: 700;
+  background: #e9eae4; color: #484f47;
+}
+.dashboard-status-badge[data-status="submitted"] { background: #dfece0; color: #26452c; }
+.dashboard-status-badge[data-status="missing"] { background: #f8e5e2; color: #8a2e26; }
+.dashboard-status-badge[data-status="partial"] { background: #f5ead3; color: #694b15; }
+.dashboard-status-badge[data-status="unavailable"] { background: #eee9fa; color: #594480; }
+.dashboard-status-detail { display: block; color: var(--text-muted); font-size: .68rem; }
+.dashboard-status-table .dashboard-status-empty { padding: 16px; color: var(--text-muted); }
+.dashboard-detail-heading { margin-top: 18px; }
 .dashboard-student-content { border: 1px solid var(--border); border-radius: 3px; }
 .dashboard-student-profile { padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .dashboard-student-profile h3 { font-size: 1.35rem; }
@@ -108,9 +140,12 @@
 .dashboard-layout [hidden] { display: none; }
 
 @media (max-width: 700px) {
-  .dashboard-actions, .dashboard-workspace { grid-template-columns: 1fr; }
-  .dashboard-roster { display: none; }
+  .dashboard-actions { grid-template-columns: 1fr; }
   .dashboard-student-select { width: 100%; }
+  .dashboard-status-table th, .dashboard-status-table td { padding: 4px; }
+  .dashboard-status-table thead small { font-size: .64rem; }
+  .dashboard-status-badge { padding-inline: 4px; }
+  .dashboard-status-controls select { max-width: min(51vw, 250px); }
   .dashboard-record-tabs .dtab-btn { min-height: 38px; }
 }
 @media (max-width: 400px) {
