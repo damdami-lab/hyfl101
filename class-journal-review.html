@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>클래스 저널 제출 현황 | 1학년 1반</title>
-  <link rel="stylesheet" href="/assets/class-journal.css" />
+  <title>학급 활동 제출 현황 | 1학년 1반</title>
+  <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
   <script defer src="/assets/class-roster.js"></script>
-  <script defer src="/assets/class-journal-review.js"></script>
+  <script defer src="/assets/class-journal-review.js?v=2"></script>
 </head>
 <body class="class-journal-review">
   <header class="class-journal-wrap">
     <a href="/teacher.html">← 담임 페이지</a>
-    <h1>클래스 저널 제출 현황</h1>
+    <h1>학급 활동 제출 현황</h1>
   </header>
   <main class="class-journal-wrap">
     <form class="class-journal-card" id="journalReviewForm" autocomplete="off">
@@ -29,6 +29,11 @@
           <button type="button" id="journalReviewRefresh">새로고침</button>
           <button type="button" id="journalReviewLock">닫기</button>
         </div>
+      </div>
+      <div class="class-submission-options" role="group" aria-label="제출 종류">
+        <button type="button" data-review-kind="journal" aria-pressed="true">클래스 저널</button>
+        <button type="button" data-review-kind="autonomy" aria-pressed="false">자율활동 자기평가서</button>
+        <button type="button" data-review-kind="career" aria-pressed="false">진로활동 자기평가서</button>
       </div>
       <p id="journalReviewCount" role="status"></p>
       <div id="journalReviewList"></div>

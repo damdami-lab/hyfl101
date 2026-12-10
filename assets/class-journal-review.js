@@ -6,6 +6,9 @@
   const list = document.getElementById('journalReviewList');
   const count = document.getElementById('journalReviewCount');
   const refresh = document.getElementById('journalReviewRefresh');
+  const kinds = [...document.querySelectorAll('[data-review-kind]')];
+  let currentKind = 'journal';
+  let activeRequest = null;
   const roster = window.classRoster.filter(({ num }) => num !== '10130');
   const answerLabels = [
     ['startingPoint', '1. 출발점'], ['question', '2. 탐구 질문'],
@@ -24,8 +27,11 @@
   }
 
   function showCodeForm(message = '') {
-    session?.controller.abort();
+    activeRequest?.abort();
+    activeRequest = null;
     session = null;
+    currentKind = 'journal';
+    for (const tab of kinds) tab.setAttribute('aria-pressed', String(tab.dataset.reviewKind === currentKind));
     results.hidden = true;
     list.replaceChildren();
     form.hidden = false;
@@ -36,7 +42,7 @@
     status.textContent = message;
   }
 
-  function render(submissions) {
+  function render(submissions, kind) {
     const byStudent = new Map();
     for (const record of submissions) {
       if (!byStudent.has(record.studentNum)) byStudent.set(record.studentNum, []);
@@ -51,12 +57,15 @@
       const details = element('details', null, 'journal-review-entry');
       details.append(element('summary', `${label} · 제출 ${records.length}건`));
       records.sort((first, second) => second.submittedAt.localeCompare(first.submittedAt));
-      records.forEach(({ submittedAt, answers }, index) => {
+      records.forEach(({ submittedAt, answers, activities }, index) => {
         const article = element('article');
         article.append(element('h3', `${index === 0 ? '최근 제출 · ' : ''}${dateFormat.format(new Date(submittedAt))}`));
         const fields = element('dl');
-        for (const [key, title] of answerLabels) {
-          fields.append(element('dt', title), element('dd', answers[key]));
+        const entries = kind === 'journal'
+          ? answerLabels.map(([key, title]) => [title, answers[key]])
+          : activities.map(({ activity, content }) => [activity, content]);
+        for (const [title, content] of entries) {
+          fields.append(element('dt', title), element('dd', content));
         }
         article.append(fields);
         details.append(article);
@@ -66,44 +75,55 @@
   }
 
   async function load() {
-    const pending = session;
-    if (!pending) return;
+    if (!session) return;
+    activeRequest?.abort();
+    const request = new AbortController();
+    activeRequest = request;
+    const kind = currentKind;
     refresh.disabled = true;
+    count.textContent = '제출 현황을 불러오고 있어요.';
+    list.replaceChildren();
+
     try {
       const records = [];
       let cursor = null;
       do {
-        const url = cursor ? '/api/class-journal?cursor=' + encodeURIComponent(cursor) : '/api/class-journal';
-        const response = await fetch(url, {
-          headers: { Authorization: `Bearer ${pending.code}` },
-          signal: AbortSignal.any([pending.controller.signal, AbortSignal.timeout(20000)]),
+        const query = new URLSearchParams({ kind });
+        if (cursor) query.set('cursor', cursor);
+        const response = await fetch('/api/class-journal?' + query, {
+          headers: { Authorization: `Bearer ${session.code}` },
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(20000)]),
         });
-        if (response.status === 401) throw new Error('담임 확인 코드를 확인해 주세요.');
+        if (request !== activeRequest) return;
+        if (response.status === 401) {
+          showCodeForm('담임 확인 코드를 확인해 주세요.');
+          return;
+        }
         if (!response.ok) throw new Error('제출 현황을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
         const data = await response.json();
         records.push(...data.submissions);
         cursor = data.cursor;
       } while (cursor);
-      if (pending !== session) return;
-      render(records);
+      if (request !== activeRequest) return;
+      render(records, kind);
       form.hidden = true;
       results.hidden = false;
     } catch (error) {
-      if (pending === session) {
+      if (request === activeRequest) {
         const message = error.name === 'TimeoutError'
           ? '응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요.'
           : error.message;
-        showCodeForm(message);
+        if (results.hidden) showCodeForm(message);
+        else count.textContent = message;
       }
     } finally {
-      if (pending === session) refresh.disabled = false;
+      if (request === activeRequest) refresh.disabled = false;
     }
   }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    session?.controller.abort();
-    session = { code: codeField.value.trim(), controller: new AbortController() };
+    session = { code: codeField.value.trim() };
     codeField.value = '';
     status.hidden = false;
     status.dataset.error = 'false';
@@ -111,6 +131,14 @@
     load();
   });
   refresh.addEventListener('click', load);
+  for (const tab of kinds) {
+    tab.addEventListener('click', () => {
+      if (currentKind === tab.dataset.reviewKind) return;
+      currentKind = tab.dataset.reviewKind;
+      for (const item of kinds) item.setAttribute('aria-pressed', String(item === tab));
+      load();
+    });
+  }
   document.getElementById('journalReviewLock').addEventListener('click', () => {
     showCodeForm();
     codeField.focus();

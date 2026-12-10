@@ -175,7 +175,7 @@
   color: var(--class-highlight);
   font-size: clamp(1.1rem, 3vw, 1.6rem);
 }
-.class-home-grid, .class-evaluation-grid {
+.class-home-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -230,7 +230,6 @@
   padding: clamp(16px, 4vw, 28px);
 }
 .class-journal-card + .class-journal-card { margin-top: 16px; }
-.class-evaluation-grid .class-journal-card { margin: 0; }
 .class-journal-card > h3 { font-size: 1.28rem; line-height: 1.4; margin: 0 0 9px; }
 .class-journal-card > p {
   color: var(--journal-muted);
@@ -304,7 +303,7 @@
 }
 @media (max-width: 600px) {
   .class-journal-wrap { padding-left: 15px; padding-right: 15px; }
-  .class-journal-topics dl, .class-evaluation-grid { grid-template-columns: 1fr; }
+  .class-journal-topics dl { grid-template-columns: 1fr; }
 }
 
 .class-journal-review {
@@ -339,3 +338,67 @@
 .journal-review-entry dl { margin: 0; }
 .journal-review-entry dt { font-weight: 700; margin: 10px 0 3px; }
 .journal-review-entry dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+
+.class-submission-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 13px;
+}
+.class-submission-options button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--journal-border);
+  border-radius: 3px;
+  background: var(--journal-paper);
+  color: var(--journal-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.class-submission-options button[aria-pressed="true"] {
+  background: var(--journal-green);
+  color: white;
+  border-color: var(--journal-green);
+}
+.class-submission-options button:focus-visible,
+.class-evaluation-choice-grid label:focus-within {
+  outline: 2px solid #557a63;
+  outline-offset: 2px;
+}
+.self-evaluation-form[hidden], .self-evaluation-form [hidden] { display: none; }
+.self-evaluation-form + .self-evaluation-form { margin-top: 0; }
+.self-evaluation-form .class-evaluation-choices { margin: 18px 0; }
+.class-evaluation-choices legend { font-weight: 700; }
+.class-evaluation-choices p { color: var(--journal-muted); font-size: .86rem; margin: 4px 0 11px; }
+.class-evaluation-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.class-evaluation-choice-grid label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  min-height: 44px;
+  border: 1px solid var(--journal-border);
+  border-radius: 3px;
+  background: var(--journal-paper);
+  cursor: pointer;
+}
+.class-evaluation-choice-grid label:has(input:checked) {
+  background: var(--journal-bg);
+  border-color: #809485;
+}
+.class-evaluation-choice-grid label:has(input:disabled) { opacity: .62; cursor: default; }
+.class-evaluation-choice-grid input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--journal-green);
+}
+@media (max-width: 580px) {
+  .class-evaluation-choice-grid { grid-template-columns: 1fr; }
+}

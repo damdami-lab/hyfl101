@@ -1000,7 +1000,7 @@
 .planner-student-row .ps-pct { font-size: 0.82rem; font-weight: 700; color: var(--primary); min-width: 36px; text-align: right; }
     
   </style>
-  <link rel="stylesheet" href="/assets/class-journal.css?v=2" />
+  <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
 </head>
 <body class="class-site">
 
@@ -1036,7 +1036,7 @@
       <a class="class-home-card" href="#counseling"><strong>상담</strong><span>선생님과 상담 예약하기</span></a>
       <a class="class-home-card" href="#photos"><strong>사진</strong><span>우리 반 사진 보관함</span></a>
       <a class="class-home-card" href="#classics"><strong>고전 깊이 읽기</strong><span>차시별 과제 확인·제출</span></a>
-      <a class="class-home-card" href="#self-evaluation"><strong>자율·진로 자기평가서</strong><span>제출 안내 준비 중</span></a>
+      <a class="class-home-card" href="#self-evaluation"><strong>자율·진로 자기평가서</strong><span>활동 선택·내용 제출</span></a>
     </div>
   </div>
 </div>
@@ -1100,9 +1100,51 @@
 
 <div class="page" id="page-self-evaluation">
   <div class="page-header"><h2>자율·진로 자기평가서</h2><p>학교생활기록부 작성을 위한 자기평가서</p></div>
-  <div class="class-journal-wrap class-evaluation-grid">
-    <section class="class-journal-card"><h3>자율활동 자기평가서</h3><p>제출 안내 준비 중입니다.</p></section>
-    <section class="class-journal-card"><h3>진로활동 자기평가서</h3><p>제출 안내 준비 중입니다.</p></section>
+  <div class="class-journal-wrap">
+    <div class="class-submission-options" role="group" aria-label="자기평가서 종류">
+      <button type="button" aria-pressed="true" aria-controls="evaluation-autonomy" data-evaluation-kind="autonomy">자율활동</button>
+      <button type="button" aria-pressed="false" aria-controls="evaluation-career" data-evaluation-kind="career">진로활동</button>
+    </div>
+    <form class="class-journal-card class-journal-form self-evaluation-form" id="evaluation-autonomy" data-evaluation-form="autonomy" autocomplete="off">
+      <h3>자율활동 자기평가서</h3>
+      <p>직접 참여한 자율활동을 최대 4개 골라 주세요. 고른 활동마다 맡은 역할과 실제로 한 일, 배운 점이나 후속 활동을 적어 주세요.</p>
+      <fieldset data-evaluation-fields disabled>
+        <div class="class-journal-field">
+          <label for="evaluation-student-autonomy">이름 선택</label>
+          <select id="evaluation-student-autonomy" name="studentNum" required>
+            <option value="">본인 이름을 선택하세요</option>
+          </select>
+        </div>
+        <fieldset class="class-evaluation-choices" aria-describedby="evaluation-count-autonomy">
+          <legend>참여한 활동</legend>
+          <p id="evaluation-count-autonomy" data-evaluation-count aria-live="polite">0개 선택 · 최대 4개</p>
+          <div class="class-evaluation-choice-grid" data-evaluation-choices></div>
+        </fieldset>
+        <div data-evaluation-answers></div>
+        <button class="class-journal-button" type="submit" data-evaluation-submit>자율활동 자기평가서 제출하기</button>
+      </fieldset>
+      <p class="class-journal-status" data-evaluation-status role="status" aria-live="polite" tabindex="-1" hidden></p>
+    </form>
+    <form class="class-journal-card class-journal-form self-evaluation-form" id="evaluation-career" data-evaluation-form="career" autocomplete="off" hidden>
+      <h3>진로활동 자기평가서</h3>
+      <p>직접 참여한 진로활동을 최대 4개 골라 주세요. 고른 활동마다 맡은 역할과 실제로 한 일, 배운 점이나 후속 활동을 적어 주세요.</p>
+      <fieldset data-evaluation-fields disabled>
+        <div class="class-journal-field">
+          <label for="evaluation-student-career">이름 선택</label>
+          <select id="evaluation-student-career" name="studentNum" required>
+            <option value="">본인 이름을 선택하세요</option>
+          </select>
+        </div>
+        <fieldset class="class-evaluation-choices" aria-describedby="evaluation-count-career">
+          <legend>참여한 활동</legend>
+          <p id="evaluation-count-career" data-evaluation-count aria-live="polite">0개 선택 · 최대 4개</p>
+          <div class="class-evaluation-choice-grid" data-evaluation-choices></div>
+        </fieldset>
+        <div data-evaluation-answers></div>
+        <button class="class-journal-button" type="submit" data-evaluation-submit>진로활동 자기평가서 제출하기</button>
+      </fieldset>
+      <p class="class-journal-status" data-evaluation-status role="status" aria-live="polite" tabindex="-1" hidden></p>
+    </form>
   </div>
 </div>
 
@@ -1860,5 +1902,7 @@ syncPageWithHash();
 loadCoverPhoto();
 </script>
 <script defer src="/assets/class-journal-form.js"></script>
+<script defer src="/assets/self-evaluation-activities.js"></script>
+<script defer src="/assets/self-evaluation-form.js"></script>
 </body>
 </html>
