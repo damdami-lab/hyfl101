@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1-1 담임 페이지 🔐</title>
+  <title>1학년 1반 담임 페이지 | 한영외고</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Gowun+Dodum&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -406,36 +406,38 @@
 .cl-sub-imgs img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1.5px solid var(--border); }
     
   </style>
+  <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
+  <link rel="stylesheet" href="/assets/teacher-home.css" />
 </head>
-<body>
+<body class="teacher-site">
 
 <!-- ════════════ 로그인 화면 ════════════ -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
-    <div class="login-icon">🔐</div>
-    <h2>담임 전용 페이지</h2>
-    <p>1학년 1반 담임선생님만 접근할 수 있어요</p>
-    <input class="pw-input" type="password" id="pwInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') login()" />
-    <button class="login-btn" onclick="login()">로그인</button>
-    <div class="login-error" id="loginError"></div>
+    <p class="teacher-login-school">한영외국어고등학교</p>
+    <h1>1학년 1반 담임 페이지</h1>
+    <label for="pwInput">담임 비밀번호</label>
+    <input class="pw-input" type="password" id="pwInput" autocomplete="current-password" onkeydown="if(event.key==='Enter') login()" />
+    <button class="login-btn" type="button" onclick="login()">로그인</button>
+    <div class="login-error" id="loginError" role="status"></div>
   </div>
 </div>
 
 <!-- ════════════ 메인 (로그인 후) ════════════ -->
-<nav id="mainNav" style="display:none">
-  <span class="nav-logo">🌱 1-1 담임 페이지</span>
-  <div class="nav-right">
-    <button class="nav-tab active" id="tab-dashboard" onclick="showTab('dashboard')">👥 학생 현황</button>
-    <button class="nav-tab" id="tab-suggest" onclick="showTab('suggest')">💡 건의사항</button>
-    <a class="nav-tab" href="/class-journal-review.html" style="text-decoration:none;display:inline-block">📝 활동 제출 현황</a>
-    <button class="nav-tab" id="tab-activity" onclick="showTab('activity')">🌱 자율활동 관리</button>
-    <button class="nav-tab" id="tab-slots" onclick="showTab('slots')">🗓️ 상담 관리</button>
-    <button class="nav-tab" id="tab-planner" onclick="showTab('planner')">📓 플래너</button>
-    <button class="nav-tab" id="tab-classics" onclick="showTab('classics')">📖 고전깊이읽기</button> 
-    <button class="nav-tab" id="tab-stats" onclick="showTab('stats')">📊 통계</button>
-    <button class="nav-tab" id="tab-settings" onclick="showTab('settings')">🖼️ 사이트 설정</button>
-    <button class="logout-btn" onclick="logout()">로그아웃</button>
+<nav id="mainNav" style="display:none" aria-label="담임 메뉴">
+  <button class="nav-logo teacher-home-link" type="button" onclick="showTab('home')" aria-label="담임 홈">
+    <span class="class-nav-mark" aria-hidden="true">1–1</span>담임 페이지
+  </button>
+  <button class="teacher-menu-toggle" id="teacherMenuToggle" type="button" aria-controls="teacherNavLinks" aria-expanded="false" onclick="setTeacherMenu(this.getAttribute('aria-expanded') === 'false')">메뉴</button>
+  <div class="nav-right teacher-nav-links" id="teacherNavLinks">
+    <button class="nav-tab active" type="button" id="tab-home" onclick="showTab('home')">홈</button>
+    <a class="nav-tab" href="/class-journal-review.html">제출 현황</a>
+    <button class="nav-tab" type="button" id="tab-slots" onclick="showTab('slots')">상담</button>
+    <button class="nav-tab" type="button" id="tab-photos" onclick="showTab('photos')">사진</button>
+    <button class="nav-tab" type="button" id="tab-classics" onclick="showTab('classics')">고전 깊이 읽기</button>
+    <button class="nav-tab" type="button" id="tab-archive" onclick="showTab('archive')">기존 기록</button>
   </div>
+  <button class="logout-btn" type="button" onclick="logout()">로그아웃</button>
 </nav>
 
 <div class="main" id="mainContent">
@@ -448,8 +450,72 @@
   <!-- 오른쪽 콘텐츠 전체 -->
   <div class="content-area" id="mainContentArea">
 
+    <div class="page-content active" id="page-home">
+      <header class="teacher-hero">
+        <div class="teacher-hero-inner">
+          <p>한영외국어고등학교 <span aria-hidden="true">/</span> 2026학년도</p>
+          <h1>1학년 1반 담임 페이지</h1>
+        </div>
+      </header>
+      <div class="teacher-home-layout">
+        <section aria-labelledby="teacher-submission-title">
+          <h2 id="teacher-submission-title">학생 제출 현황</h2>
+          <div class="teacher-home-grid teacher-home-grid-submissions">
+            <a class="teacher-shortcut teacher-shortcut-feature" href="/class-journal-review.html?kind=journal">
+              <strong>클래스 저널</strong><span>환경 탐구 답안 확인</span>
+            </a>
+            <a class="teacher-shortcut" href="/class-journal-review.html?kind=autonomy">
+              <strong>자율활동 자기평가서</strong><span>선택한 활동과 작성 내용 확인</span>
+            </a>
+            <a class="teacher-shortcut" href="/class-journal-review.html?kind=career">
+              <strong>진로활동 자기평가서</strong><span>선택한 활동과 작성 내용 확인</span>
+            </a>
+          </div>
+        </section>
+        <section aria-labelledby="teacher-management-title">
+          <h2 id="teacher-management-title">학급 관리</h2>
+          <div class="teacher-home-grid">
+            <button class="teacher-shortcut" type="button" onclick="showTab('slots')"><strong>상담</strong><span>예약 달력·상담 메모</span></button>
+            <button class="teacher-shortcut" type="button" onclick="showTab('photos')"><strong>사진</strong><span>학급 사진 보관함</span></button>
+            <button class="teacher-shortcut" type="button" onclick="showTab('classics')"><strong>고전 깊이 읽기</strong><span>차시별 과제·제출물</span></button>
+            <button class="teacher-shortcut" type="button" onclick="showTab('archive')"><strong>기존 기록</strong><span>작성한 공지·과제와 학생별 기록</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="page-content" id="page-photos">
+      <div class="page-fullwrap">
+        <div class="section-top">
+          <h2>사진 보관함</h2>
+          <div class="teacher-inline-actions">
+            <button type="button" class="refresh-btn" onclick="loadTeacherPhotos()">새로고침</button>
+            <a href="/#photos" target="_blank" rel="noopener noreferrer">학생 사진 화면</a>
+            <button type="button" class="refresh-btn" onclick="showTab('settings')">대문 사진 설정</button>
+          </div>
+        </div>
+        <p id="teacherPhotoStatus" class="teacher-list-status" role="status"></p>
+        <div class="teacher-photo-grid" id="teacherPhotoGrid"></div>
+        <button type="button" class="refresh-btn teacher-more" id="teacherPhotoMore" onclick="loadTeacherPhotos(true)" hidden>사진 더 보기</button>
+      </div>
+    </div>
+
+    <div class="page-content" id="page-archive">
+      <div class="page-fullwrap">
+        <div class="section-top"><h2>기존 기록</h2></div>
+        <div class="teacher-home-grid teacher-home-grid-archive">
+          <button class="teacher-shortcut" type="button" onclick="showTab('activity')"><strong>기존 자율활동</strong><span>클래스 저널·체인지 메이커 공지, 과제, 제출물, 활동 기록</span></button>
+          <button class="teacher-shortcut" type="button" onclick="showTab('dashboard')"><strong>학생별 기록</strong><span>학생 현황과 선생님이 남긴 상담 기록</span></button>
+          <button class="teacher-shortcut" type="button" onclick="showTab('planner')"><strong>플래너</strong><span>학생 플래너와 담임 피드백</span></button>
+          <button class="teacher-shortcut" type="button" onclick="showTab('suggest')"><strong>건의사항</strong><span>학생들이 남긴 건의 내용</span></button>
+          <button class="teacher-shortcut" type="button" onclick="showTab('stats')"><strong>통계</strong><span>건의·상담 현황</span></button>
+          <button class="teacher-shortcut" type="button" onclick="showTab('settings')"><strong>사이트 설정</strong><span>학생 홈 대문 사진</span></button>
+        </div>
+      </div>
+    </div>
+
     <!-- 학생 현황 탭 -->
-    <div class="page-content active" id="page-dashboard">
+    <div class="page-content" id="page-dashboard">
       <div id="dashContent">
         <div class="dash-placeholder">
           <div class="ph-icon">👈</div>
@@ -533,15 +599,22 @@
     <div class="page-content" id="page-activity">
       <div class="page-fullwrap">
         <div class="section-top">
-          <h3>🌱 자율활동 관리</h3>
+          <h2>기존 자율활동</h2>
         </div>
-        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px">활동별로 공지와 과제를 함께 관리해요.</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px">기존 클래스 저널과 체인지 메이커의 공지, 과제, 제출물을 확인할 수 있어요.</p>
 
         <!-- 활동 선택 탭 -->
         <div style="display:flex;gap:8px;margin-bottom:28px;border-bottom:2px solid var(--border)">
           <button class="dtab-btn active" id="actNoticeTab-change" onclick="switchActNoticeTab('change')">🔥 체인지 메이커</button>
           <button class="dtab-btn" id="actNoticeTab-journal" onclick="switchActNoticeTab('journal')">📰 클래스 저널</button>
         </div>
+
+        <details class="teacher-archive-records" id="teacherActivityRecords" ontoggle="if(this.open) loadTeacherActivityRecords()">
+          <summary>이전에 올린 활동 기록</summary>
+          <p id="teacherActivityStatus" class="teacher-list-status" role="status"></p>
+          <div id="teacherActivityList"></div>
+          <button type="button" class="refresh-btn teacher-more" id="teacherActivityMore" onclick="loadTeacherActivityRecords(true)" hidden>기록 더 보기</button>
+        </details>
 
         <!-- ── 공지 ── -->
         <div class="section-top" style="margin-bottom:14px">
@@ -623,7 +696,7 @@
     </div>
 
 <!-- 과제 제출 상세보기 모달 -->
-<div class="modal-overlay" id="aaSubDetailModal" onclick="if(event.target===this)closeAaSubDetailModal()">
+<div class="modal-overlay" id="aaSubDetailModal" role="dialog" aria-modal="true" aria-labelledby="aaSubDetailTitle" onclick="if(event.target===this)closeAaSubDetailModal()">
   <div class="modal" style="max-width:520px" onclick="event.stopPropagation()">
     <div class="modal-header"><h3 id="aaSubDetailTitle">제출 내용</h3><button class="modal-close" onclick="closeAaSubDetailModal()">✕</button></div>
     <div class="modal-body">
@@ -813,11 +886,8 @@
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('mainNav').style.display = 'flex';
       document.getElementById('mainContent').classList.add('visible');
-      showTab('dashboard');
-      loadSuggestions();
-      loadActNotices();
-      loadSlots();
-      loadStats();
+      input.value = '';
+      showTab('home');
     } else {
       input.classList.add('error');
       input.value = '';
@@ -831,34 +901,40 @@
     document.getElementById('mainNav').style.display = 'none';
     document.getElementById('mainContent').classList.remove('visible');
     document.getElementById('pwInput').value = '';
+    setTeacherMenu(false);
+  }
+
+  function setTeacherMenu(open) {
+    document.getElementById('teacherMenuToggle').setAttribute('aria-expanded', String(open));
+    document.getElementById('teacherNavLinks').classList.toggle('open', open);
   }
 
   function showTab(name) {
-    document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
-    document.getElementById('page-' + name).classList.add('active');
-    const tab = document.getElementById('tab-' + name);
-    if (tab) tab.classList.add('active');
-    // dashboard일 때만 사이드바 표시
+    const page = document.getElementById('page-' + name);
+    if (!page) return;
+    document.querySelectorAll('.page-content').forEach(p => p.classList.toggle('active', p === page));
+    const archiveSections = ['dashboard', 'suggest', 'activity', 'planner', 'stats', 'settings'];
+    const navName = archiveSections.includes(name) ? 'archive' : name;
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      const active = tab.id === 'tab-' + navName;
+      tab.classList.toggle('active', active);
+      if (active) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    });
+    setTeacherMenu(false);
+    document.getElementById('mainContentArea').scrollTop = 0;
+
     const sidebar = document.getElementById('studentSidebar');
-    if (name === 'planner') {
-      setPlannerAdminToday();
-    }
-    if (name === 'classics') {
-      loadClassicsAdmin();
-    }
-    if (name === 'activity') {
-      switchActNoticeTab(currentActNoticeTab);
-    }
-    if (name === 'settings') {
-      loadCoverPreview();
-    }
-    if (name === 'dashboard') {
-      sidebar.classList.add('visible');
-      renderStudentDashboard();
-    } else {
-      sidebar.classList.remove('visible');
-    }
+    sidebar.classList.toggle('visible', name === 'dashboard');
+    if (name === 'dashboard') renderStudentDashboard();
+    if (name === 'suggest') loadSuggestions();
+    if (name === 'activity') switchActNoticeTab(currentActNoticeTab);
+    if (name === 'slots') loadSlots();
+    if (name === 'photos') loadTeacherPhotos();
+    if (name === 'classics') loadClassicsAdmin();
+    if (name === 'planner') setPlannerAdminToday();
+    if (name === 'stats') loadStats();
+    if (name === 'settings') loadCoverPreview();
   }
 
   // ── 학생 대시보드 ──
@@ -1182,8 +1258,13 @@
 
   async function loadCounselNotes(num) {
     const el = document.getElementById('noteList');
-    const { data } = await sb.from('student_notes').select('*')
+    const { data, error } = await sb.from('student_notes').select('*')
       .eq('student_num', num).order('created_at', { ascending: true });
+    if (!el || dashStudent?.num !== num) return;
+    if (error) {
+      el.textContent = '상담 기록을 불러오지 못했어요.';
+      return;
+    }
     const notes = data || [];
     const isFirst = !notes.length;
 
@@ -1444,16 +1525,23 @@
     });
     loadActNotices();
     loadAaAdminAssignments();
+    if (document.getElementById('teacherActivityRecords').open) loadTeacherActivityRecords();
   }
 
   async function loadActNotices() {
     const el = document.getElementById('actNoticeList');
     if (!el) return;
     el.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
-    const { data } = await sb.from('activity_notices').select('*')
-      .eq('activity_type', currentActNoticeTab).order('created_at', { ascending: false });
+    const scope = currentActNoticeTab;
+    const { data, error } = await sb.from('activity_notices').select('*')
+      .eq('activity_type', scope).order('created_at', { ascending: false });
+    if (scope !== currentActNoticeTab) return;
     const list = data || [];
-    document.getElementById('actNoticeCount').textContent = `(${list.length}개)`;
+    document.getElementById('actNoticeCount').textContent = error ? '' : `(${list.length}개)`;
+    if (error) {
+      el.textContent = '기존 공지를 불러오지 못했어요.';
+      return;
+    }
     if (!list.length) {
       el.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>등록된 공지가 없어요</p></div>'; return;
     }
@@ -1970,9 +2058,9 @@ async function loadClAssignments() {
   const { data, error } = await sb.from('classics_assignments')
     .select('*').order('session_num', { ascending: true });
   clAssignments = data || [];
-  document.getElementById('clAssignmentCount').textContent = `(${clAssignments.length}개)`;
+  document.getElementById('clAssignmentCount').textContent = error ? '' : `(${clAssignments.length}개)`;
   if (error || !clAssignments.length) {
-    el.innerHTML = '<div class="empty"><div class="empty-icon">📖</div><p>등록된 과제가 없어요</p></div>';
+    el.textContent = error ? '고전 깊이 읽기 과제를 불러오지 못했어요.' : '등록된 과제가 없어요.';
     return;
   }
 el.innerHTML = clAssignments.map(a => `
@@ -2110,8 +2198,14 @@ async function loadClassicsSubmissions() {
     return;
   }
   el.innerHTML = '<div class="loading"><div class="spinner"></div> 불러오는 중...</div>';
-  const { data: submissions } = await sb.from('classics_submissions')
-    .select('*').eq('assignment_id', currentClSessionId);
+  const assignmentId = currentClSessionId;
+  const { data: submissions, error } = await sb.from('classics_submissions')
+    .select('*').eq('assignment_id', assignmentId);
+  if (assignmentId !== currentClSessionId) return;
+  if (error) {
+    el.textContent = '고전 깊이 읽기 제출물을 불러오지 못했어요.';
+    return;
+  }
   const subMap = {};
   (submissions || []).forEach(s => { subMap[s.student_num] = s; });
 
@@ -2172,15 +2266,17 @@ async function loadAaAdminAssignments() {
   const el = document.getElementById('aaAdminAssignmentList');
   if (!el) return;
   el.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  const scope = currentActNoticeTab;
   const { data, error } = await sb.from('activity_assignments')
-    .select('*').eq('activity_type', currentActNoticeTab).order('created_at', { ascending: false });
+    .select('*').eq('activity_type', scope).order('created_at', { ascending: false });
+  if (scope !== currentActNoticeTab) return;
   aaAdminAssignments = data || [];
-  document.getElementById('aaAdminAssignmentCount').textContent = `(${aaAdminAssignments.length}개)`;
+  document.getElementById('aaAdminAssignmentCount').textContent = error ? '' : `(${aaAdminAssignments.length}개)`;
   currentAaAdminId = null;
   document.getElementById('aaAdminSubmissionGrid').innerHTML =
     '<div class="empty"><div class="empty-icon">📝</div><p>위에서 과제를 선택해주세요</p></div>';
   if (error || !aaAdminAssignments.length) {
-    el.innerHTML = '<div class="empty"><div class="empty-icon">📝</div><p>등록된 과제가 없어요</p></div>';
+    el.textContent = error ? '기존 자율활동 과제를 불러오지 못했어요.' : '등록된 과제가 없어요.';
     renderAaAdminTabs();
     return;
   }
@@ -2321,9 +2417,14 @@ async function loadActAssignSubmissions() {
   const assignment = aaAdminAssignments.find(a => a.id === currentAaAdminId);
   if (!assignment) return;
   el.innerHTML = '<div class="loading"><div class="spinner"></div> 불러오는 중...</div>';
-  const { data: submissions } = await sb.from('activity_submissions')
-    .select('*').eq('assignment_id', currentAaAdminId);
+  const { data: submissions, error } = await sb.from('activity_submissions')
+    .select('*').eq('assignment_id', assignment.id);
+  if (assignment.id !== currentAaAdminId) return;
   aaCurrentSubMap = {};
+  if (error) {
+    el.textContent = '기존 자율활동 제출물을 불러오지 못했어요.';
+    return;
+  }
   (submissions || []).forEach(s => { aaCurrentSubMap[s.owner_key] = s; });
 
   const isGroup = assignment.assignment_type === 'group';
@@ -2428,5 +2529,6 @@ async function uploadCoverPhoto(file) {
   loadCoverPreview();
 }
 </script>
+<script defer src="/assets/teacher-home.js"></script>
 </body>
 </html>

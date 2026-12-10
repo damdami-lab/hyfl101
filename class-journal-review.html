@@ -5,16 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>학급 활동 제출 현황 | 1학년 1반</title>
   <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
+  <link rel="stylesheet" href="/assets/teacher-home.css" />
   <script defer src="/assets/class-roster.js"></script>
-  <script defer src="/assets/class-journal-review.js?v=2"></script>
+  <script defer src="/assets/class-journal-review.js?v=3"></script>
 </head>
 <body class="class-journal-review">
-  <header class="class-journal-wrap">
-    <a href="/teacher.html">← 담임 페이지</a>
-    <h1>학급 활동 제출 현황</h1>
+  <header class="teacher-review-banner">
+    <div class="class-journal-wrap">
+      <a href="/teacher.html">← 담임 페이지</a>
+      <h1>학급 활동 제출 현황</h1>
+    </div>
   </header>
   <main class="class-journal-wrap">
     <form class="class-journal-card" id="journalReviewForm" autocomplete="off">
+      <p id="journalReviewScope">클래스 저널</p>
       <div class="class-journal-field">
         <label for="journalReviewCode">담임 확인 코드</label>
         <input id="journalReviewCode" type="password" required spellcheck="false" />

@@ -7,7 +7,10 @@
   const count = document.getElementById('journalReviewCount');
   const refresh = document.getElementById('journalReviewRefresh');
   const kinds = [...document.querySelectorAll('[data-review-kind]')];
-  let currentKind = 'journal';
+  const scope = document.getElementById('journalReviewScope');
+  const requestedKind = new URLSearchParams(window.location.search).get('kind');
+  const initialTab = kinds.find(tab => tab.dataset.reviewKind === requestedKind) ?? kinds[0];
+  let currentKind = initialTab.dataset.reviewKind;
   let activeRequest = null;
   const roster = window.classRoster.filter(({ num }) => num !== '10130');
   const answerLabels = [
@@ -26,12 +29,20 @@
     return node;
   }
 
+  function markCurrentKind() {
+    for (const tab of kinds) {
+      const active = tab.dataset.reviewKind === currentKind;
+      tab.setAttribute('aria-pressed', String(active));
+      if (active) scope.textContent = tab.textContent;
+    }
+  }
+
+  markCurrentKind();
+
   function showCodeForm(message = '') {
     activeRequest?.abort();
     activeRequest = null;
     session = null;
-    currentKind = 'journal';
-    for (const tab of kinds) tab.setAttribute('aria-pressed', String(tab.dataset.reviewKind === currentKind));
     results.hidden = true;
     list.replaceChildren();
     form.hidden = false;
@@ -135,7 +146,7 @@
     tab.addEventListener('click', () => {
       if (currentKind === tab.dataset.reviewKind) return;
       currentKind = tab.dataset.reviewKind;
-      for (const item of kinds) item.setAttribute('aria-pressed', String(item === tab));
+      markCurrentKind();
       load();
     });
   }
