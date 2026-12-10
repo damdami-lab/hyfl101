@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1-1 우리반 🌱 | 한영외고</title>
+  <title>1학년 1반 | 한영외고</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Gowun+Dodum&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -1000,12 +1000,12 @@
 .planner-student-row .ps-pct { font-size: 0.82rem; font-weight: 700; color: var(--primary); min-width: 36px; text-align: right; }
     
   </style>
-  <link rel="stylesheet" href="/assets/class-journal.css" />
+  <link rel="stylesheet" href="/assets/class-journal.css?v=2" />
 </head>
-<body>
+<body class="class-site">
 
 <nav>
-  <a class="nav-logo" href="#home">1·1 우리반 🌱</a>
+  <a class="nav-logo" href="#home"><span class="class-nav-mark" aria-hidden="true">1–1</span>1학년 1반</a>
   <div class="nav-links" id="navLinks">
     <a href="#journal" id="nav-journal">클래스 저널</a>
     <a href="#counseling" id="nav-counseling">상담</a>
@@ -1018,8 +1018,10 @@
 <main>
 <div class="page active" id="page-home">
   <div class="hero" id="heroSection">
-    <div class="hero-badge">한영외국어고등학교 · 2026학년도</div>
-    <h1>1학년 1반</h1>
+    <div class="class-hero-content">
+      <p>한영외국어고등학교 <span aria-hidden="true">/</span> 2026학년도</p>
+      <h1>1학년 1반</h1>
+    </div>
   </div>
   <div class="class-home-actions">
     <a class="class-journal-feature" href="#journal">
@@ -1106,7 +1108,7 @@
 
 <!-- ════════════ 고전깊이읽기 ════════════ -->
 <div class="page" id="page-classics">
-  <div class="page-header"><h2>📖 고전깊이읽기</h2><p>차시별 과제를 제출하고 확인해요</p></div>
+  <div class="page-header"><h2>고전 깊이 읽기</h2><p>차시별 과제를 제출하고 확인해요</p></div>
   <div class="activity-wrap">
 
     <!-- 본인 인증 -->
@@ -1170,7 +1172,7 @@
   
 <!-- ════════════ COUNSELING ════════════ -->
 <div class="page" id="page-counseling">
-  <div class="page-header"><h2>💬 상담 예약</h2><p>선생님이 열어둔 상담 시간을 골라 예약해요</p></div>
+  <div class="page-header"><h2>상담 예약</h2><p>선생님이 열어둔 상담 시간을 골라 예약해요</p></div>
   <div class="counsel-wrap">
     <div class="slot-info-box">
       <span class="slot-info-icon">📌</span>
@@ -1233,7 +1235,7 @@
 
 <!-- ════════════ 사진 보관함 ════════════ -->
 <div class="page" id="page-photos">
-  <div class="page-header"><h2>📷 사진 보관함</h2><p>우리반의 소중한 추억을 모아요</p></div>
+  <div class="page-header"><h2>사진 보관함</h2><p>우리반의 소중한 추억을 모아요</p></div>
   <div class="photos-wrap">
     <div class="photo-upload-area" id="uploadArea" onclick="document.getElementById('photoInput').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropPhoto(event)">
       <div class="upload-icon">📸</div>
