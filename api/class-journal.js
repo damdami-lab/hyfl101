@@ -1,16 +1,15 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
-import { BlobError, get, list, put } from '@vercel/blob';
+import { BlobError, put } from '@vercel/blob';
+import { evaluationPrefix, journalPrefix, readSubmission, readSubmissionPage, teacherAuthorized } from '../lib/class-submissions.js';
 import classRoster from '../assets/class-roster.js';
 import evaluationActivities from '../assets/self-evaluation-activities.js';
 
 const studentNumbers = new Set(classRoster.filter(({ num }) => num !== '10130').map(({ num }) => num));
 const answerKeys = ['startingPoint', 'question', 'analysis', 'conclusion'];
 const requestIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const environment = process.env.VERCEL_ENV === 'production' ? 'live' : 'preview';
 const prefixes = new Map([
-  ['journal', `class-journal/${environment}/`],
-  ['autonomy', `self-evaluation/${environment}/autonomy/`],
-  ['career', `self-evaluation/${environment}/career/`],
+  ['journal', journalPrefix],
+  ['autonomy', evaluationPrefix('autonomy')],
+  ['career', evaluationPrefix('career')],
 ]);
 const activityLimit = 4;
 
@@ -36,19 +35,6 @@ function submissionContent(kind, body) {
     activities: allowed.filter(activity => contentByActivity.has(activity))
       .map(activity => ({ activity, content: contentByActivity.get(activity) })),
   };
-}
-
-const digest = value => createHash('sha256').update(value).digest();
-
-function teacherAuthorized(header) {
-  const code = process.env.CLASS_JOURNAL_TEACHER_CODE;
-  return !!code && typeof header === 'string' && timingSafeEqual(digest(header), digest(`Bearer ${code}`));
-}
-
-async function readSubmission(path, token) {
-  const blob = await get(path, { access: 'private', token, useCache: false });
-  if (blob?.statusCode !== 200) throw new Error('Stored submission is unavailable');
-  return new Response(blob.stream).json();
 }
 
 async function submit(req, res, token, kind) {
@@ -88,9 +74,8 @@ async function readSubmissions(req, res, token, kind) {
   if (!teacherAuthorized(req.headers.authorization)) {
     return res.status(401).json({ error: '담임 확인 코드를 확인해 주세요.' });
   }
-  const { blobs, cursor } = await list({ prefix: prefixes.get(kind), token, limit: 50, cursor: req.query?.cursor || undefined });
-  const submissions = await Promise.all(blobs.map(({ pathname }) => readSubmission(pathname, token)));
-  return res.status(200).json({ submissions, cursor: cursor ?? null });
+  const page = await readSubmissionPage(prefixes.get(kind), token, req.query?.cursor || undefined);
+  return res.status(200).json(page);
 }
 
 export default async function handler(req, res) {

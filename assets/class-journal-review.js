@@ -6,6 +6,9 @@
   const list = document.getElementById('journalReviewList');
   const count = document.getElementById('journalReviewCount');
   const refresh = document.getElementById('journalReviewRefresh');
+  const download = document.getElementById('evaluationWorkbookDownload');
+  const downloadStatus = document.getElementById('evaluationWorkbookStatus');
+  let exportRequest = null;
   const kinds = [...document.querySelectorAll('[data-review-kind]')];
   const scope = document.getElementById('journalReviewScope');
   const requestedKind = new URLSearchParams(window.location.search).get('kind');
@@ -43,6 +46,10 @@
     activeRequest?.abort();
     activeRequest = null;
     session = null;
+    exportRequest?.abort();
+    exportRequest = null;
+    download.disabled = false;
+    downloadStatus.hidden = true;
     results.hidden = true;
     list.replaceChildren();
     form.hidden = false;
@@ -140,6 +147,49 @@
     status.dataset.error = 'false';
     status.textContent = '제출 현황을 불러오고 있어요.';
     load();
+  });
+  download.addEventListener('click', async () => {
+    if (!session || exportRequest) return;
+    const request = new AbortController();
+    exportRequest = request;
+    download.disabled = true;
+    downloadStatus.hidden = false;
+    downloadStatus.dataset.error = 'false';
+    downloadStatus.textContent = '반 전체 엑셀 파일을 만들고 있어요.';
+
+    try {
+      const response = await fetch('/api/self-evaluation-export', {
+        headers: { Authorization: `Bearer ${session.code}` },
+        signal: AbortSignal.any([request.signal, AbortSignal.timeout(60000)]),
+      });
+      if (request !== exportRequest) return;
+      if (response.status === 401) {
+        showCodeForm('담임 확인 코드를 다시 입력해 주세요.');
+        return;
+      }
+      if (!response.ok) throw new Error('Export failed');
+      const workbook = await response.blob();
+      if (request !== exportRequest) return;
+      const url = URL.createObjectURL(workbook);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '1-1_자율·진로_자기평가서.xlsx';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadStatus.textContent = '엑셀 다운로드를 시작했어요.';
+    } catch {
+      if (request === exportRequest) {
+        downloadStatus.dataset.error = 'true';
+        downloadStatus.textContent = '엑셀을 다운로드하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      }
+    } finally {
+      if (request === exportRequest) {
+        exportRequest = null;
+        download.disabled = false;
+      }
+    }
   });
   refresh.addEventListener('click', load);
   for (const tab of kinds) {

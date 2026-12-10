@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
   <link rel="stylesheet" href="/assets/teacher-home.css" />
   <script defer src="/assets/class-roster.js"></script>
-  <script defer src="/assets/class-journal-review.js?v=3"></script>
+  <script defer src="/assets/class-journal-review.js?v=4"></script>
 </head>
 <body class="class-journal-review">
   <header class="teacher-review-banner">
@@ -30,6 +30,7 @@
       <div class="journal-review-header">
         <h2>학생별 제출 현황</h2>
         <div>
+          <button type="button" id="evaluationWorkbookDownload">자율·진로 전체 엑셀 다운로드</button>
           <button type="button" id="journalReviewRefresh">새로고침</button>
           <button type="button" id="journalReviewLock">닫기</button>
         </div>
@@ -39,6 +40,7 @@
         <button type="button" data-review-kind="autonomy" aria-pressed="false">자율활동 자기평가서</button>
         <button type="button" data-review-kind="career" aria-pressed="false">진로활동 자기평가서</button>
       </div>
+      <p class="class-journal-status" id="evaluationWorkbookStatus" role="status" hidden></p>
       <p id="journalReviewCount" role="status"></p>
       <div id="journalReviewList"></div>
     </section>
