@@ -1,0 +1,119 @@
+.dashboard-hero .teacher-hero-inner { padding-block: clamp(20px, 3vw, 34px); }
+.dashboard-hero h1 { font-size: clamp(1.55rem, 4vw, 2.75rem); }
+.dashboard-layout { display: grid; gap: 16px; }
+.dashboard-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.dashboard-card {
+  padding: clamp(13px, 2.2vw, 21px);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+}
+.dashboard-layout .dashboard-card h2 { margin: 0 0 12px; }
+.dashboard-export-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.dashboard-export-buttons button,
+.dashboard-assignment-fields input,
+.dashboard-assignment-fields textarea,
+.dashboard-student-select select {
+  min-width: 0;
+  width: 100%;
+}
+.dashboard-export-buttons button,
+.dashboard-assignments summary,
+.dashboard-roster button,
+.dashboard-submission-filters button {
+  background: #f5f5ed;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--primary);
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: .86rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  min-height: 37px;
+  text-align: left;
+  cursor: pointer;
+}
+.dashboard-export-buttons button:hover,
+.dashboard-assignments summary:hover,
+.dashboard-roster button:hover,
+.dashboard-submission-filters button:hover { background: var(--primary-pale); }
+.dashboard-assignments summary { display: list-item; }
+.dashboard-assignments details[open] summary { margin-bottom: 12px; }
+.dashboard-text-button {
+  background: none;
+  border: 0;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: .83rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 7px 1px;
+}
+.dashboard-assignments > .dashboard-text-button { margin-top: 4px; }
+#classicsOpenAssignment { margin-bottom: 18px; }
+.dashboard-assignment-fields {
+  display: grid;
+  grid-template-columns: minmax(64px, .55fr) minmax(90px, 1.4fr) minmax(112px, 1fr);
+  gap: 9px;
+  margin-bottom: 10px;
+}
+.dashboard-assignment-fields label,
+.dashboard-student-select label { display: grid; gap: 3px; color: var(--primary); font-size: .79rem; font-weight: 700; }
+.dashboard-assignment-description { grid-column: 1 / -1; }
+.dashboard-assignment-fields textarea { min-height: 80px; resize: vertical; }
+.dashboard-student-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.dashboard-layout .dashboard-student-heading h2 { margin: 0; }
+.dashboard-student-select { display: flex; gap: 8px; align-items: center; }
+.dashboard-student-select label { flex: none; }
+.dashboard-student-select select { min-width: 146px; }
+.dashboard-workspace { min-width: 0; display: grid; grid-template-columns: minmax(125px, 175px) minmax(0, 1fr); gap: 15px; align-items: start; }
+.dashboard-roster { max-height: min(65vh, 520px); display: grid; gap: 5px; overflow-y: auto; padding-right: 5px; }
+.dashboard-roster button { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.dashboard-roster button span:last-child { color: var(--text-muted); font-size: .72rem; }
+.dashboard-roster button[aria-pressed="true"], .dashboard-submission-filters button[aria-pressed="true"] {
+  background: #293b32;
+  color: #fcfaef;
+  border-color: #293b32;
+}
+.dashboard-roster button[aria-pressed="true"] span:last-child { color: #e0e7df; }
+.dashboard-student-content { border: 1px solid var(--border); border-radius: 3px; }
+.dashboard-student-profile { padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dashboard-student-profile h3 { font-size: 1.35rem; }
+.dashboard-student-profile p { color: var(--text-muted); font-size: .76rem; }
+.dashboard-record-tabs.dtab-row { flex-wrap: wrap; padding: 0 12px; margin: 0; gap: 3px; }
+.dashboard-record-tabs .dtab-btn { padding: 7px 8px; font-size: .81rem; }
+.dashboard-record-body { padding: 12px; }
+.dashboard-submission-toolbar { display: flex; justify-content: space-between; align-items: start; gap: 8px; flex-wrap: wrap; }
+.dashboard-submission-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.dashboard-submission-filters button { font-size: .78rem; min-height: 33px; padding: 5px 8px; }
+.dashboard-submission-toolbar > button { flex: none; }
+.dashboard-submissions { display: grid; gap: 12px; padding-top: 9px; }
+.dashboard-submission-group { display: grid; gap: 6px; }
+.dashboard-submission-group h4 { font-size: .93rem; color: var(--primary); }
+.dashboard-empty { padding: 13px; background: #f5f5ed; color: var(--text-muted); font-size: .87rem; }
+.dashboard-submission { border: 1px solid var(--border); }
+.dashboard-submission summary { padding: 8px 10px; cursor: pointer; color: var(--primary); font-size: .85rem; }
+.dashboard-submission summary span { display: inline-block; padding-left: 8px; color: var(--text-muted); font-size: .76rem; }
+.dashboard-submission[open] > summary { background: var(--primary-pale); }
+.dashboard-submission-body { padding: 9px 12px; }
+.dashboard-submission-body h5 { font-size: .83rem; margin: 5px 0 3px; color: var(--primary); }
+.dashboard-answer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .88rem; margin-bottom: 7px; }
+.dashboard-attachments { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: .82rem; }
+.dashboard-attachments a { color: var(--primary); }
+.dashboard-layout [data-error="true"] { color: #982e25; }
+.dashboard-layout button:disabled { opacity: .6; cursor: wait; }
+.dashboard-layout :is(button, select, input, textarea, summary, a):focus-visible { outline: 2px solid #526f5c; outline-offset: 2px; }
+.dashboard-layout [hidden] { display: none; }
+
+@media (max-width: 700px) {
+  .dashboard-actions, .dashboard-workspace { grid-template-columns: 1fr; }
+  .dashboard-roster { display: none; }
+  .dashboard-student-select { width: 100%; }
+  .dashboard-record-tabs .dtab-btn { min-height: 38px; }
+}
+@media (max-width: 400px) {
+  .dashboard-assignment-fields { grid-template-columns: 75px minmax(0, 1fr); }
+  .dashboard-assignment-fields label:nth-child(3) { grid-column: 1 / -1; }
+}

@@ -408,6 +408,7 @@
   </style>
   <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
   <link rel="stylesheet" href="/assets/teacher-home.css?v=3" />
+  <link rel="stylesheet" href="/assets/teacher-dashboard.css" />
 </head>
 <body class="teacher-site">
 
@@ -430,11 +431,9 @@
   </button>
   <button class="teacher-menu-toggle" id="teacherMenuToggle" type="button" aria-controls="teacherNavLinks" aria-expanded="false" onclick="setTeacherMenu(this.getAttribute('aria-expanded') === 'false')">메뉴</button>
   <div class="nav-right teacher-nav-links" id="teacherNavLinks">
-    <button class="nav-tab active" type="button" id="tab-home" onclick="showTab('home')">홈</button>
-    <a class="nav-tab" href="/class-journal-review.html">제출 현황</a>
+    <button class="nav-tab active" type="button" id="tab-home" onclick="showTab('home')">대시보드</button>
     <button class="nav-tab" type="button" id="tab-slots" onclick="showTab('slots')">상담</button>
     <button class="nav-tab" type="button" id="tab-photos" onclick="showTab('photos')">사진</button>
-    <button class="nav-tab" type="button" id="tab-classics" onclick="showTab('classics')">고전 깊이 읽기</button>
     <button class="nav-tab" type="button" id="tab-archive" onclick="showTab('archive')">기존 기록</button>
   </div>
   <button class="logout-btn" type="button" onclick="logout()">로그아웃</button>
@@ -442,48 +441,65 @@
 
 <div class="main" id="mainContent">
 
-  <!-- 왼쪽 명렬 사이드바 (dashboard 탭에서만 보임) -->
-  <div class="sidebar" id="studentSidebar">
-    <div class="sidebar-title">1학년 1반 · 24명</div>
-  </div>
-
-  <!-- 오른쪽 콘텐츠 전체 -->
   <div class="content-area" id="mainContentArea">
 
     <div class="page-content active" id="page-home">
-      <header class="teacher-hero">
+      <header class="teacher-hero dashboard-hero">
         <div class="teacher-hero-inner">
           <div class="teacher-hero-title">
             <p>한영외국어고등학교 <span aria-hidden="true">/</span> 2026학년도</p>
-            <h1>1학년 1반 담임 페이지</h1>
+            <h1>1학년 1반 담임 대시보드</h1>
           </div>
-          <button class="teacher-shortcut teacher-db-shortcut" type="button" onclick="showTab('dashboard')">
-            <strong>학생별 기록 DB</strong><span>학생 명렬·학업·상담·관찰 기록</span>
-          </button>
         </div>
       </header>
-      <div class="teacher-home-layout">
-        <section aria-labelledby="teacher-submission-title">
-          <h2 id="teacher-submission-title">학생 제출 현황</h2>
-          <div class="teacher-home-grid teacher-home-grid-submissions">
-            <a class="teacher-shortcut teacher-shortcut-feature" href="/class-journal-review.html?kind=journal">
-              <strong>클래스 저널</strong><span>환경 탐구 답안 확인</span>
-            </a>
-            <a class="teacher-shortcut" href="/class-journal-review.html?kind=autonomy">
-              <strong>자율활동 자기평가서</strong><span>선택한 활동과 작성 내용 확인</span>
-            </a>
-            <a class="teacher-shortcut" href="/class-journal-review.html?kind=career">
-              <strong>진로활동 자기평가서</strong><span>선택한 활동과 작성 내용 확인</span>
-            </a>
+
+      <div class="teacher-home-layout dashboard-layout">
+        <div class="dashboard-actions">
+          <section class="dashboard-card dashboard-exports" aria-labelledby="dashboardExportTitle">
+            <h2 id="dashboardExportTitle">반 전체 엑셀 다운로드</h2>
+            <div class="dashboard-export-buttons">
+              <button type="button" data-dashboard-export="autonomy">자율활동 다운로드</button>
+              <button type="button" data-dashboard-export="career">진로활동 다운로드</button>
+              <button type="button" data-dashboard-export="classics">고전 깊이 읽기 다운로드</button>
+              <button type="button" data-dashboard-export="journal">클래스 저널 다운로드</button>
+            </div>
+            <p id="dashboardExportStatus" class="teacher-list-status" role="status" hidden></p>
+          </section>
+
+          <section class="dashboard-card dashboard-assignments" aria-labelledby="dashboardAssignmentTitle">
+            <h2 id="dashboardAssignmentTitle">학급 과제</h2>
+            <details id="dashboardAssignment">
+              <summary>고전 깊이 읽기 과제 추가</summary>
+              <form id="dashboardAssignmentForm">
+                <div class="dashboard-assignment-fields">
+                  <label>차시 <input name="sessionNum" type="number" min="1" max="2147483647" class="slot-input" required /></label>
+                  <label>과제 제목 <input name="title" maxlength="200" class="slot-input" required /></label>
+                  <label>마감일 (선택) <input name="dueDate" type="date" class="slot-input" /></label>
+                  <label class="dashboard-assignment-description">과제 안내 (선택) <textarea name="description" rows="3" maxlength="5000" class="slot-input"></textarea></label>
+                </div>
+                <button class="slot-add-btn" type="submit">학생 페이지에 과제 등록</button>
+              </form>
+            </details>
+            <button type="button" class="dashboard-text-button" onclick="showTab('classics')">등록된 과제 관리</button>
+            <p id="dashboardAssignmentStatus" class="teacher-list-status" role="status" hidden></p>
+          </section>
+        </div>
+
+        <section class="dashboard-card dashboard-students" aria-labelledby="dashboardStudentsTitle">
+          <div class="dashboard-student-heading">
+            <h2 id="dashboardStudentsTitle">학생별 기록 DB</h2>
+            <div class="dashboard-student-select">
+              <label for="dashboardStudent">학생 선택</label>
+              <select id="dashboardStudent" class="slot-input">
+                <option value="">이름을 선택하세요</option>
+              </select>
+            </div>
           </div>
-        </section>
-        <section aria-labelledby="teacher-management-title">
-          <h2 id="teacher-management-title">학급 관리</h2>
-          <div class="teacher-home-grid">
-            <button class="teacher-shortcut" type="button" onclick="showTab('slots')"><strong>상담</strong><span>예약 달력·상담 메모</span></button>
-            <button class="teacher-shortcut" type="button" onclick="showTab('photos')"><strong>사진</strong><span>학급 사진 보관함</span></button>
-            <button class="teacher-shortcut" type="button" onclick="showTab('classics')"><strong>고전 깊이 읽기</strong><span>차시별 과제·제출물</span></button>
-            <button class="teacher-shortcut" type="button" onclick="showTab('archive')"><strong>기존 기록</strong><span>작성한 공지·과제와 학생별 기록</span></button>
+          <div class="dashboard-workspace">
+            <div id="dashboardRoster" class="dashboard-roster" role="group" aria-label="학생 명렬"></div>
+            <div id="dashContent">
+              <p class="dashboard-empty">학생을 선택하면 기본사항과 과제별 제출 내용을 볼 수 있어요.</p>
+            </div>
           </div>
         </section>
       </div>
@@ -511,7 +527,7 @@
         <div class="teacher-home-grid teacher-home-grid-archive">
           <button class="teacher-shortcut" type="button" onclick="showTab('activity')"><strong>기존 자율활동</strong><span>클래스 저널·체인지 메이커 공지, 과제, 제출물, 활동 기록</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('legacy-posts')"><strong>예전 학급 공지·게시판</strong><span>저장된 글과 공지 첨부파일</span></button>
-          <button class="teacher-shortcut" type="button" onclick="showTab('dashboard')"><strong>학생별 기록</strong><span>학생 현황과 선생님이 남긴 상담 기록</span></button>
+          <button class="teacher-shortcut" type="button" onclick="showTab('home'); document.getElementById('dashboardStudent').focus()"><strong>학생별 기록</strong><span>학생 현황과 선생님이 남긴 상담 기록</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('planner')"><strong>플래너</strong><span>학생 플래너와 담임 피드백</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('suggest')"><strong>건의사항</strong><span>학생들이 남긴 건의 내용</span></button>
           <button class="teacher-shortcut" type="button" onclick="showTab('stats')"><strong>통계</strong><span>건의·상담 현황</span></button>
@@ -536,16 +552,6 @@
           <ul id="legacyAttachmentList"></ul>
           <button type="button" class="refresh-btn teacher-more" id="legacyAttachmentMore" onclick="loadLegacyNoticeAttachments(true)" hidden>파일 더 보기</button>
         </section>
-      </div>
-    </div>
-
-    <!-- 학생 현황 탭 -->
-    <div class="page-content" id="page-dashboard">
-      <div id="dashContent">
-        <div class="dash-placeholder">
-          <div class="ph-icon">👈</div>
-          <p>왼쪽 명렬에서 학생을 선택해주세요</p>
-        </div>
       </div>
     </div>
 
@@ -744,30 +750,7 @@
     </div>
     <p id="classicsExportStatus" class="teacher-list-status" role="status" hidden></p>
 
-    <!-- 과제 등록 폼 -->
-    <div class="slot-form-card" style="margin-bottom:28px">
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <div class="slot-form-group" style="min-width:80px;max-width:100px">
-            <label>차시</label>
-            <input type="number" id="clSessionNum" class="slot-input" placeholder="1" min="1" />
-          </div>
-          <div class="slot-form-group" style="flex:2">
-            <label>과제 제목</label>
-            <input type="text" id="clTitle" class="slot-input" placeholder="예: 1차시 - 홍길동전 감상문" />
-          </div>
-          <div class="slot-form-group" style="min-width:140px">
-            <label>마감일 (선택)</label>
-            <input type="date" id="clDueDate" class="slot-input" />
-          </div>
-        </div>
-        <div class="slot-form-group">
-          <label>과제 설명 (선택)</label>
-          <textarea id="clDescription" class="slot-input" placeholder="학생들에게 안내할 내용을 입력해주세요" style="min-height:70px;resize:vertical"></textarea>
-        </div>
-        <button class="slot-add-btn" style="align-self:flex-start" onclick="addClassicsAssignment()">+ 과제 등록</button>
-      </div>
-    </div>
+    <button type="button" class="refresh-btn" id="classicsOpenAssignment">대시보드에서 과제 추가</button>
 
     <!-- 등록된 과제 목록 -->
     <div class="section-top" style="margin-bottom:16px">
@@ -897,6 +880,11 @@
 
   let allSlots = [];
 
+  function escapeTeacherText(value) {
+    const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
+  }
+
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg; t.classList.add('show');
@@ -986,11 +974,12 @@
   }
 
   function showTab(name) {
+    if (name === 'dashboard') name = 'home';
     const page = document.getElementById('page-' + name);
     if (!page) return;
     document.querySelectorAll('.page-content').forEach(p => p.classList.toggle('active', p === page));
-    const archiveSections = ['dashboard', 'suggest', 'activity', 'legacy-posts', 'planner', 'stats', 'settings'];
-    const navName = archiveSections.includes(name) ? 'archive' : name;
+    const archiveSections = ['suggest', 'activity', 'legacy-posts', 'planner', 'stats', 'settings'];
+    const navName = archiveSections.includes(name) ? 'archive' : name === 'classics' ? 'home' : name;
     document.querySelectorAll('.nav-tab').forEach(tab => {
       const active = tab.id === 'tab-' + navName;
       tab.classList.toggle('active', active);
@@ -1000,9 +989,6 @@
     setTeacherMenu(false);
     document.getElementById('mainContentArea').scrollTop = 0;
 
-    const sidebar = document.getElementById('studentSidebar');
-    sidebar.classList.toggle('visible', name === 'dashboard');
-    if (name === 'dashboard') renderStudentDashboard();
     if (name === 'suggest') loadSuggestions();
     if (name === 'activity') switchActNoticeTab(currentActNoticeTab);
     if (name === 'legacy-posts') loadLegacyPosts('notices');
@@ -1025,59 +1011,34 @@
     return rolesAllCache;
   }
 
-  async function renderStudentDashboard() {
-    const sidebar = document.getElementById('studentSidebar');
-    if (!sidebar) return;
-    const allRoles = await getRolesAll();
-    sidebar.innerHTML = '<div class="sidebar-title">1학년 1반 · 24명</div>' +
-      STUDENTS.map(s => {
-        const myRoles = allRoles.filter(r => r.student_num === s.num && r.semester === 1);
-        const roleText = myRoles.length ? myRoles[0].role_name + (myRoles.length > 1 ? ' 외' : '') : '';
-        const isActive = dashStudent && dashStudent.num === s.num;
-        return `<div class="sidebar-item${isActive ? ' active' : ''}" onclick="openDashPanel('${s.num}','${s.name}')">
-          <div>
-            <div class="si-num">${s.num}</div>
-            <div class="si-name">${s.name}</div>
-            ${roleText ? `<div class="si-role">${roleText}</div>` : ''}
-          </div>
-        </div>`;
-      }).join('');
-  }
-
-  async function openDashPanel(num, name) {
+  function openDashPanel(num, name) {
     dashStudent = { num, name };
-    document.querySelectorAll('.sidebar-item').forEach(el => {
-      el.classList.toggle('active', el.querySelector('.si-num')?.textContent === num);
-    });
-
     const content = document.getElementById('dashContent');
-    content.innerHTML = `<div style="padding:0 0 60px">
+    content.innerHTML = `<div class="dashboard-student-content">
 
       <!-- 헤더 -->
-      <div style="padding:24px 32px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
-        <div style="display:flex;align-items:center;gap:16px">
-          <div style="width:52px;height:52px;border-radius:50%;background:var(--primary-pale);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900;color:var(--primary)">${name[0]}</div>
-          <div>
-            <div style="font-size:1.4rem;font-weight:900;color:var(--primary)">${name}</div>
-            <div style="font-size:0.82rem;color:var(--text-muted)">${num}</div>
-          </div>
+      <div class="dashboard-student-profile">
+        <div>
+          <p>${num}</p>
+          <h3>${name}</h3>
         </div>
         <button class="dash-reset-pw-btn" onclick="dashResetPw()">🔄 비밀번호 초기화</button>
       </div>
 
       <!-- 탭 -->
-      <div class="dtab-row" style="padding:0 32px">
-        <button class="dtab-btn active" onclick="switchDtab(this,'tab-info')">👤 기본사항</button>
-        <button class="dtab-btn" onclick="switchDtab(this,'tab-grade')">📊 학업사항</button>
-        <button class="dtab-btn" onclick="switchDtab(this,'tab-counsel')">💬 상담기록</button>
-        <button class="dtab-btn" onclick="switchDtab(this,'tab-record')">📋 생활기록부</button>
-        <button class="dtab-btn" onclick="switchDtab(this,'tab-observe')">🔍 관찰 기록</button>
+      <div class="dtab-row dashboard-record-tabs" role="group" aria-label="학생 기록">
+        <button type="button" class="dtab-btn active" aria-pressed="true" onclick="switchDtab(this,'tab-submissions')">과제·제출물</button>
+        <button type="button" class="dtab-btn" aria-pressed="false" onclick="switchDtab(this,'tab-info')">기본사항</button>
+        <button type="button" class="dtab-btn" aria-pressed="false" onclick="switchDtab(this,'tab-grade')">학업사항</button>
+        <button type="button" class="dtab-btn" aria-pressed="false" onclick="switchDtab(this,'tab-counsel')">상담기록</button>
+        <button type="button" class="dtab-btn" aria-pressed="false" onclick="switchDtab(this,'tab-record')">생활기록부</button>
+        <button type="button" class="dtab-btn" aria-pressed="false" onclick="switchDtab(this,'tab-observe')">관찰 기록</button>
       </div>
 
-      <div style="padding:24px 32px">
+      <div class="dashboard-record-body">
+        <div class="dtab-panel active" id="tab-submissions"></div>
 
-        <!-- ① 기본사항 -->
-        <div class="dtab-panel active" id="tab-info">
+        <div class="dtab-panel" id="tab-info">
           <div class="info-grid" id="infoGrid">
             <div class="loading" style="grid-column:1/-1"><div class="spinner"></div></div>
           </div>
@@ -1148,20 +1109,27 @@
       </div>
     </div>`;
 
-    // 데이터 로드
-    loadBasicInfo(num);
-    loadDashRoles(num);
-    loadCounselNotes(num);
-    loadGradeImages(num);
-    loadActivityRecords(num, name);
-    loadObserveRecords(num);
   }
 
   function switchDtab(btn, tabId) {
-    btn.closest('.dtab-row').querySelectorAll('.dtab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.dtab-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
+    const content = document.getElementById('dashContent');
+    btn.closest('.dtab-row').querySelectorAll('.dtab-btn').forEach(button => {
+      const active = button === btn;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    const panel = document.getElementById(tabId);
+    content.querySelectorAll('.dtab-panel').forEach(item => item.classList.toggle('active', item === panel));
+    if (panel.dataset.opened || tabId === 'tab-submissions') return;
+    panel.dataset.opened = 'true';
+    const { num, name } = dashStudent;
+    switch (tabId) {
+      case 'tab-info': loadBasicInfo(num); loadDashRoles(num); break;
+      case 'tab-grade': loadGradeImages(num); break;
+      case 'tab-counsel': loadCounselNotes(num); break;
+      case 'tab-record': loadActivityRecords(num, name); break;
+      case 'tab-observe': loadObserveRecords(num); break;
+    }
   }
 
   // ── 관찰 기록 ──
@@ -1182,8 +1150,10 @@
   async function loadObserveRecords(num) {
     const el = document.getElementById('observeList');
     if (!el) return;
-    const { data } = await sb.from('student_observations')
+    const { data, error } = await sb.from('student_observations')
       .select('*').eq('student_num', num).order('created_at', { ascending: false });
+    if (!el.isConnected) return;
+    if (error) { el.textContent = '관찰 기록을 불러오지 못했어요.'; return; }
     const records = data || [];
     if (!records.length) {
       el.innerHTML = '<div class="dash-empty" style="text-align:center;padding:32px">아직 관찰 기록이 없어요.<br/>✏️ 버튼으로 첫 기록을 남겨봐요!</div>';
@@ -1202,23 +1172,25 @@
   }
 
   async function saveObserve() {
-    if (!dashStudent) return;
+    const student = dashStudent;
+    if (!student) return;
     const title = document.getElementById('observeTitleInput').value.trim();
     const content = document.getElementById('observeInput').value.trim();
     if (!content) { showToast('❗ 내용을 입력해주세요'); return; }
     const btn = document.querySelector('#observeWriteBox .dash-save-btn');
     btn.disabled = true; btn.textContent = '저장 중...';
     const { error } = await sb.from('student_observations').insert([{
-      student_num: dashStudent.num,
-      student_name: dashStudent.name,
+      student_num: student.num,
+      student_name: student.name,
       title: title || null,
       content
     }]);
     btn.disabled = false; btn.textContent = '💾 저장';
     if (error) { showToast('❗ 저장 실패: ' + error.message); return; }
     showToast('✅ 관찰 기록이 저장됐어요');
+    if (!btn.isConnected) return;
     toggleObserveBox();
-    await loadObserveRecords(dashStudent.num);
+    await loadObserveRecords(student.num);
   }
 
   async function deleteObserve(id) {
@@ -1230,18 +1202,25 @@
 
   // ── 기본사항 ──
   async function loadBasicInfo(num) {
-    const { data } = await sb.from('student_info').select('*').eq('student_num', num).maybeSingle();
+    const el = document.getElementById('infoGrid');
+    const { data, error } = await sb.from('student_info').select('*').eq('student_num', num).maybeSingle();
+    if (!el.isConnected) return;
+    if (error) {
+      el.textContent = '기본사항을 불러오지 못했어요. 학생을 다시 선택해 주세요.';
+      el.nextElementSibling.hidden = true;
+      return;
+    }
     const v = data || {};
-    document.getElementById('infoGrid').innerHTML = `
-      <div class="info-field"><label>어머니 성함</label><input class="info-input" id="info_mom_name" value="${v.mom_name||''}" placeholder="홍어머니" /></div>
-      <div class="info-field"><label>어머니 연락처</label><input class="info-input" id="info_mom_phone" value="${v.mom_phone||''}" placeholder="010-0000-0000" /></div>
-      <div class="info-field"><label>아버지 성함</label><input class="info-input" id="info_dad_name" value="${v.dad_name||''}" placeholder="홍아버지" /></div>
-      <div class="info-field"><label>아버지 연락처</label><input class="info-input" id="info_dad_phone" value="${v.dad_phone||''}" placeholder="010-0000-0000" /></div>
-      <div class="info-field"><label>학생 연락처</label><input class="info-input" id="info_student_phone" value="${v.student_phone||''}" placeholder="010-0000-0000" /></div>
-      <div class="info-field"><label>생년월일</label><input class="info-input" id="info_birth_date" type="date" value="${v.birth_date||''}" /></div>
-      <div class="info-field"><label>출신 중학교</label><input class="info-input" id="info_middle_school" value="${v.middle_school||''}" placeholder="○○중학교" /></div>
-      <div class="info-field"><label>MBTI</label><input class="info-input" id="info_mbti" value="${v.mbti||''}" placeholder="예: INFP" style="text-transform:uppercase" /></div>
-      <div class="info-field" style="grid-column:1/-1"><label>특이사항 / 메모</label><textarea class="info-input dash-memo-area" id="info_memo" placeholder="알레르기, 건강 상태, 특이사항 등..." style="min-height:80px">${v.memo||''}</textarea></div>`;
+    el.innerHTML = `
+      <div class="info-field"><label>어머니 성함</label><input class="info-input" id="info_mom_name" value="${escapeTeacherText(v.mom_name)}" placeholder="홍어머니" /></div>
+      <div class="info-field"><label>어머니 연락처</label><input class="info-input" id="info_mom_phone" value="${escapeTeacherText(v.mom_phone)}" placeholder="010-0000-0000" /></div>
+      <div class="info-field"><label>아버지 성함</label><input class="info-input" id="info_dad_name" value="${escapeTeacherText(v.dad_name)}" placeholder="홍아버지" /></div>
+      <div class="info-field"><label>아버지 연락처</label><input class="info-input" id="info_dad_phone" value="${escapeTeacherText(v.dad_phone)}" placeholder="010-0000-0000" /></div>
+      <div class="info-field"><label>학생 연락처</label><input class="info-input" id="info_student_phone" value="${escapeTeacherText(v.student_phone)}" placeholder="010-0000-0000" /></div>
+      <div class="info-field"><label>생년월일</label><input class="info-input" id="info_birth_date" type="date" value="${escapeTeacherText(v.birth_date)}" /></div>
+      <div class="info-field"><label>출신 중학교</label><input class="info-input" id="info_middle_school" value="${escapeTeacherText(v.middle_school)}" placeholder="○○중학교" /></div>
+      <div class="info-field"><label>MBTI</label><input class="info-input" id="info_mbti" value="${escapeTeacherText(v.mbti)}" placeholder="예: INFP" style="text-transform:uppercase" /></div>
+      <div class="info-field" style="grid-column:1/-1"><label>특이사항 / 메모</label><textarea class="info-input dash-memo-area" id="info_memo" placeholder="알레르기, 건강 상태, 특이사항 등..." style="min-height:80px">${escapeTeacherText(v.memo)}</textarea></div>`;
   }
 
   async function saveBasicInfo() {
@@ -1259,16 +1238,19 @@
       mbti: document.getElementById('info_mbti').value.trim().toUpperCase(),
       memo: document.getElementById('info_memo').value.trim()
     };
+    const meta = document.getElementById('infoSaveMeta');
     const { error } = await sb.from('student_info').upsert(payload, { onConflict: 'student_num' });
     if (error) { showToast('❗ 저장 실패: ' + error.message); return; }
-    document.getElementById('infoSaveMeta').textContent = `저장: ${new Date().toLocaleString('ko-KR')}`;
+    meta.textContent = `저장: ${new Date().toLocaleString('ko-KR')}`;
     showToast('✅ 기본사항 저장됨');
   }
 
   async function loadDashRoles(num) {
+    const el = document.getElementById('dashRoles');
     const allRoles = await getRolesAll();
+    if (!el.isConnected) return;
     const myRoles = allRoles.filter(r => r.student_num === num);
-    document.getElementById('dashRoles').innerHTML = myRoles.length
+    el.innerHTML = myRoles.length
       ? `<div style="display:flex;flex-wrap:wrap;gap:8px">`+myRoles.map(r=>
           `<span style="display:inline-flex;align-items:center;gap:6px;background:var(--primary-pale);border:1.5px solid var(--border);border-radius:12px;padding:8px 16px;font-size:0.9rem">
             ${r.icon||'🙋'} <strong style="color:var(--primary)">${r.role_name}</strong>
@@ -1281,6 +1263,7 @@
   async function loadGradeImages(num) {
     const el = document.getElementById('gradeImgs');
     const { data, error } = await sb.storage.from('grade-images').list(num + '/', { sortBy: { column: 'created_at', order: 'desc' } });
+    if (!el?.isConnected) return;
     if (error || !data || !data.filter(f=>f.name!=='.emptyFolderPlaceholder').length) {
       el.innerHTML = '<div class="dash-empty" style="text-align:center;padding:20px">아직 업로드된 자료가 없어요</div>'; return;
     }
@@ -1295,14 +1278,15 @@
   }
 
   async function uploadGradeImages(files) {
-    if (!dashStudent || !files.length) return;
+    const student = dashStudent;
+    if (!student || !files.length) return;
     showToast('📎 업로드 중...');
     for (const file of files) {
       const fileName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9가-힣._-]/g,'_');
-      await sb.storage.from('grade-images').upload(dashStudent.num + '/' + fileName, file, { upsert: false });
+      await sb.storage.from('grade-images').upload(student.num + '/' + fileName, file, { upsert: false });
     }
     showToast('✅ 업로드 완료!');
-    await loadGradeImages(dashStudent.num);
+    if (dashStudent === student) await loadGradeImages(student.num);
   }
 
   function handleGradeDrop(e) {
@@ -1314,7 +1298,7 @@
     e.stopPropagation();
     if (!confirm('이 자료를 삭제할까요?')) return;
     await sb.storage.from('grade-images').remove([num + '/' + name]);
-    await loadGradeImages(num);
+    if (dashStudent?.num === num) await loadGradeImages(num);
     showToast('🗑️ 삭제됐어요');
   }
 
@@ -1337,7 +1321,7 @@
     const el = document.getElementById('noteList');
     const { data, error } = await sb.from('student_notes').select('*')
       .eq('student_num', num).order('created_at', { ascending: true });
-    if (!el || dashStudent?.num !== num) return;
+    if (!el?.isConnected || dashStudent?.num !== num) return;
     if (error) {
       el.textContent = '상담 기록을 불러오지 못했어요.';
       return;
@@ -1482,15 +1466,12 @@
   // ── 생활기록부 ──
   async function loadActivityRecords(num, name) {
     const el = document.getElementById('activityRecords');
-    const { data } = await sb.from('activities').select('*')
-      .order('date', { ascending: true });
-    // activities 테이블에서 이름 매칭 (author 또는 student_name 필드)
-    const myActs = (data||[]).filter(a => a.author === name || a.student_name === name);
-    if (!myActs.length) {
-      el.innerHTML = '<div class="dash-empty" style="text-align:center;padding:20px">학생 페이지에서 자율활동을 등록하면 여기에 표시돼요</div>';
-      document.getElementById('aiDraftBox').style.display = 'none';
-      return;
-    }
+    const [activities, draft] = await Promise.all([
+      sb.from('activities').select('*').order('date', { ascending: true }),
+      sb.from('student_info').select('ai_draft').eq('student_num', num).maybeSingle(),
+    ]);
+    if (!el.isConnected) return;
+    const myActs = (activities.data || []).filter(a => a.author === name || a.student_name === name);
     el.innerHTML = myActs.map(a => `
       <div class="activity-record">
         <div class="ar-top">
@@ -1500,13 +1481,11 @@
           <span class="ar-date">${a.date||''}</span>
         </div>
         ${a.description ? `<div style="font-size:0.85rem;color:var(--text-muted);margin-top:4px">${a.description}</div>` : ''}
-      </div>`).join('');
-    document.getElementById('aiDraftBox').style.display = 'block';
-
-    // 저장된 초안 불러오기
-    const { data: draft } = await sb.from('student_info').select('ai_draft').eq('student_num', num).maybeSingle();
-    if (draft?.ai_draft) {
-      document.getElementById('aiDraftText').value = draft.ai_draft;
+      </div>`).join('') || '<div class="dash-empty">저장된 자율활동 기록이 없어요.</div>';
+    if (activities.error) el.textContent = '기존 자율활동 기록을 불러오지 못했어요.';
+    if (!draft.error && (myActs.length || draft.data?.ai_draft)) {
+      document.getElementById('aiDraftBox').style.display = 'block';
+      document.getElementById('aiDraftText').value = draft.data?.ai_draft || '';
     }
   }
 
@@ -2143,9 +2122,9 @@ async function loadClAssignments() {
 el.innerHTML = clAssignments.map(a => `
     <div class="slot-manage-item" id="cl-item-${a.id}">
       <span class="smi-date">${a.session_num}차시</span>
-      <span class="smi-time" style="font-size:0.9rem">${a.title}</span>
+      <span class="smi-time" style="font-size:0.9rem">${escapeTeacherText(a.title)}</span>
       ${a.due_date ? `<span class="smi-label">📅 ${a.due_date}</span>` : ''}
-      ${a.description ? `<span class="smi-label" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.description}</span>` : ''}
+      ${a.description ? `<span class="smi-label" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeTeacherText(a.description)}</span>` : ''}
       <button class="smi-delete" style="border-color:var(--primary-light);color:var(--primary)" onclick="openEditClAssignment(${a.id})">✏️ 수정</button>
       <button class="smi-delete" onclick="deleteClAssignment(${a.id})">삭제</button>
     </div>
@@ -2158,7 +2137,7 @@ el.innerHTML = clAssignments.map(a => `
         </div>
         <div class="slot-form-group" style="flex:2">
           <label>과제 제목</label>
-          <input type="text" id="cl-edit-title-${a.id}" class="slot-input" value="${a.title.replace(/"/g,'&quot;')}" />
+          <input type="text" id="cl-edit-title-${a.id}" class="slot-input" value="${escapeTeacherText(a.title)}" />
         </div>
         <div class="slot-form-group" style="min-width:140px">
           <label>마감일</label>
@@ -2167,7 +2146,7 @@ el.innerHTML = clAssignments.map(a => `
       </div>
       <div class="slot-form-group" style="margin-bottom:12px">
         <label>과제 설명</label>
-        <textarea id="cl-edit-desc-${a.id}" class="slot-input" style="min-height:60px;resize:vertical">${a.description || ''}</textarea>
+        <textarea id="cl-edit-desc-${a.id}" class="slot-input" style="min-height:60px;resize:vertical">${escapeTeacherText(a.description)}</textarea>
       </div>
       <div style="display:flex;gap:8px">
         <button class="slot-add-btn" onclick="saveEditClAssignment(${a.id})">💾 저장</button>
@@ -2185,32 +2164,8 @@ function renderClSessionTabs() {
   if (!clAssignments.length) { tabsEl.innerHTML = ''; return; }
   tabsEl.innerHTML = clAssignments.map(a =>
     `<button class="cl-session-tab ${currentClSessionId === a.id ? 'active' : ''}"
-      onclick="selectClSession(${a.id})">${a.session_num}차시 · ${a.title}</button>`
+      onclick="selectClSession(${a.id})">${a.session_num}차시 · ${escapeTeacherText(a.title)}</button>`
   ).join('');
-}
-
-async function addClassicsAssignment() {
-  const sessionNum = parseInt(document.getElementById('clSessionNum').value);
-  const title = document.getElementById('clTitle').value.trim();
-  const description = document.getElementById('clDescription').value.trim();
-  const dueDate = document.getElementById('clDueDate').value;
-  if (!sessionNum || !title) { showToast('❗ 차시와 제목을 입력해주세요'); return; }
-  const btn = document.querySelector('#page-classics .slot-add-btn');
-  btn.disabled = true; btn.textContent = '등록 중...';
-  const { error } = await sb.from('classics_assignments').insert([{
-    session_num: sessionNum,
-    title,
-    description: description || null,
-    due_date: dueDate || null
-  }]);
-  btn.disabled = false; btn.textContent = '+ 과제 등록';
-  if (error) { showToast('❗ 등록 실패: ' + error.message); return; }
-  document.getElementById('clSessionNum').value = '';
-  document.getElementById('clTitle').value = '';
-  document.getElementById('clDescription').value = '';
-  document.getElementById('clDueDate').value = '';
-  showToast('✅ 과제가 등록됐어요!');
-  await loadClAssignments();
 }
 
 async function deleteClAssignment(id) {
@@ -2325,15 +2280,12 @@ async function loadClassicsSubmissions() {
 } 
 
 // ════════════ 자율활동 과제 관리 ════════════
-const ACT_GROUPS = [
-  {num:1, members:'곽승민·백세영·이연우·조시현'},
-  {num:2, members:'김효정·염서윤·주여원·허은'},
-  {num:3, members:'김나후·양연우·이율리'},
-  {num:4, members:'구민기·이규준·이재후'},
-  {num:5, members:'김나경·이예은·정예현'},
-  {num:6, members:'심연경·이나율·한윤화'},
-  {num:7, members:'김연우·이선준·최주은'}
-];
+function legacyActivityGroups() {
+  return window.classActivityGroups.map((numbers, index) => ({
+    num: index + 1,
+    members: numbers.map(num => STUDENTS.find(student => student.num === num).name.replace(/A$/, '')).join('·'),
+  }));
+}
 
 let aaAdminAssignments = [];
 let currentAaAdminId = null;
@@ -2506,7 +2458,7 @@ async function loadActAssignSubmissions() {
 
   const isGroup = assignment.assignment_type === 'group';
   const roster = isGroup
-    ? ACT_GROUPS.map(g => ({ key: 'g' + g.num, label: g.num + '조', sub: g.members }))
+    ? legacyActivityGroups().map(g => ({ key: 'g' + g.num, label: g.num + '조', sub: g.members }))
     : CL_STUDENTS.map(s => ({ key: s.num, label: s.name, sub: s.num }));
 
   const submittedCount = roster.filter(r => aaCurrentSubMap[r.key]).length;
@@ -2608,9 +2560,11 @@ async function uploadCoverPhoto(file) {
   window.addEventListener('pageshow', event => {
     if (event.persisted) window.location.reload();
   });
-  restoreTeacherSession();
+  window.addEventListener('DOMContentLoaded', restoreTeacherSession);
 </script>
 <script defer src="/assets/teacher-home.js?v=2"></script>
 <script defer src="/assets/class-activity-download.js"></script>
+<script defer src="/assets/class-activity-groups.js"></script>
+<script defer src="/assets/teacher-dashboard.js"></script>
 </body>
 </html>
