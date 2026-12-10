@@ -1,4 +1,5 @@
-import { evaluationPrefix, readAllSubmissions, teacherAuthorized } from '../lib/class-submissions.js';
+import { evaluationPrefix, readAllSubmissions } from '../lib/class-submissions.js';
+import { teacherAuthorized } from '../lib/teacher-session.js';
 import { buildSelfEvaluationWorkbook } from '../lib/self-evaluation-workbook.js';
 
 const filename = '1-1_자율·진로_자기평가서.xlsx';
@@ -10,8 +11,8 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'GET');
     return res.status(405).end();
   }
-  if (!teacherAuthorized(req.headers.authorization)) {
-    return res.status(401).json({ error: '담임 확인 코드를 확인해 주세요.' });
+  if (!teacherAuthorized(req)) {
+    return res.status(401).json({ error: '담임 사이트에 로그인해 주세요.' });
   }
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) return res.status(503).json({ error: '저장 서비스에 연결하지 못했어요.' });

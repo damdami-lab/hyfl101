@@ -900,6 +900,34 @@
   }
 
   // ── 로그인 ──
+  function openTeacherPage() {
+    const requested = new URLSearchParams(window.location.search).get('next');
+    if (requested) {
+      const target = URL.canParse(requested, window.location.origin)
+        ? new URL(requested, window.location.origin)
+        : null;
+      if (target?.origin === window.location.origin && target.pathname === '/class-journal-review.html') {
+        const kind = target.searchParams.get('kind');
+        const query = ['journal', 'autonomy', 'career'].includes(kind) ? '?kind=' + kind : '';
+        window.location.replace(target.pathname + query);
+        return;
+      }
+    }
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('mainNav').style.display = 'flex';
+    document.getElementById('mainContent').classList.add('visible');
+    showTab('home');
+  }
+
+  async function restoreTeacherSession() {
+    try {
+      const response = await fetch('/api/teacher-login', { signal: AbortSignal.timeout(8000) });
+      if (response.ok) openTeacherPage();
+    } catch {
+      // The login form is available if the session check failed.
+    }
+  }
+
   async function login() {
     const input = document.getElementById('pwInput');
     const button = document.getElementById('teacherLoginButton');
@@ -926,10 +954,7 @@
         return;
       }
       if (!response.ok || !(await response.json()).ok) throw new Error('Login unavailable');
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('mainNav').style.display = 'flex';
-      document.getElementById('mainContent').classList.add('visible');
-      showTab('home');
+      openTeacherPage();
     } catch {
       err.textContent = '로그인에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
     } finally {
@@ -938,12 +963,17 @@
     }
   }
 
-  function logout() {
-    document.getElementById('loginScreen').style.display = 'flex';
-    document.getElementById('mainNav').style.display = 'none';
-    document.getElementById('mainContent').classList.remove('visible');
-    document.getElementById('pwInput').value = '';
-    setTeacherMenu(false);
+  async function logout() {
+    try {
+      const response = await fetch('/api/teacher-login', {
+        method: 'DELETE',
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) throw new Error('Logout unavailable');
+      window.location.replace('/teacher.html');
+    } catch {
+      showToast('로그아웃하지 못했어요. 다시 시도해 주세요.');
+    }
   }
 
   function setTeacherMenu(open) {
@@ -2571,6 +2601,10 @@ async function uploadCoverPhoto(file) {
   status.textContent = '✅ 대문 사진이 바뀌었어요! 아래 슬라이더로 위치도 조정해보세요.';
   loadCoverPreview();
 }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) window.location.reload();
+  });
+  restoreTeacherSession();
 </script>
 <script defer src="/assets/teacher-home.js?v=2"></script>
 </body>

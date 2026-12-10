@@ -1,5 +1,6 @@
 import { BlobError, put } from '@vercel/blob';
-import { evaluationPrefix, journalPrefix, readSubmission, readSubmissionPage, teacherAuthorized } from '../lib/class-submissions.js';
+import { evaluationPrefix, journalPrefix, readSubmission, readSubmissionPage } from '../lib/class-submissions.js';
+import { teacherAuthorized } from '../lib/teacher-session.js';
 import classRoster from '../assets/class-roster.js';
 import evaluationActivities from '../assets/self-evaluation-activities.js';
 
@@ -71,8 +72,8 @@ async function submit(req, res, token, kind) {
 }
 
 async function readSubmissions(req, res, token, kind) {
-  if (!teacherAuthorized(req.headers.authorization)) {
-    return res.status(401).json({ error: '담임 확인 코드를 확인해 주세요.' });
+  if (!teacherAuthorized(req)) {
+    return res.status(401).json({ error: '담임 사이트에 로그인해 주세요.' });
   }
   const page = await readSubmissionPage(prefixes.get(kind), token, req.query?.cursor || undefined);
   return res.status(200).json(page);

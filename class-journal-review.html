@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
   <link rel="stylesheet" href="/assets/teacher-home.css" />
   <script defer src="/assets/class-roster.js"></script>
-  <script defer src="/assets/class-journal-review.js?v=4"></script>
+  <script defer src="/assets/class-journal-review.js?v=5"></script>
 </head>
 <body class="class-journal-review">
   <header class="teacher-review-banner">
@@ -17,22 +17,16 @@
     </div>
   </header>
   <main class="class-journal-wrap">
-    <form class="class-journal-card" id="journalReviewForm" autocomplete="off">
-      <p id="journalReviewScope">클래스 저널</p>
-      <div class="class-journal-field">
-        <label for="journalReviewCode">담임 확인 코드</label>
-        <input id="journalReviewCode" type="password" required spellcheck="false" />
-      </div>
-      <button class="class-journal-button" type="submit">제출 현황 보기</button>
-      <p class="class-journal-status" id="journalReviewStatus" role="status" hidden></p>
-    </form>
+    <div class="class-journal-card" id="journalReviewLoading">
+      <p id="journalReviewLoadStatus" role="status">제출 현황을 불러오고 있어요.</p>
+      <button class="class-journal-button" id="journalReviewRetry" type="button" hidden>다시 불러오기</button>
+    </div>
     <section class="class-journal-card" id="journalReviewResults" hidden>
       <div class="journal-review-header">
         <h2>학생별 제출 현황</h2>
         <div>
           <button type="button" id="evaluationWorkbookDownload">자율·진로 전체 엑셀 다운로드</button>
           <button type="button" id="journalReviewRefresh">새로고침</button>
-          <button type="button" id="journalReviewLock">닫기</button>
         </div>
       </div>
       <div class="class-submission-options" role="group" aria-label="제출 종류">
