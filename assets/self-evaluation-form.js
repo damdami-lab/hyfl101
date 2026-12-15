@@ -42,11 +42,19 @@
       input.id = `evaluation-${kind}-answer-${index}`;
       input.rows = 4;
       input.maxLength = 3000;
-      input.required = true;
+      input.required = !window.evaluationActivities.isContentOptional(kind, activity);
       const label = document.createElement('label');
       label.htmlFor = input.id;
       label.textContent = activity;
-      field.append(label, input);
+      field.append(label);
+      if (!input.required) {
+        const help = document.createElement('p');
+        help.id = `${input.id}-help`;
+        help.textContent = '이 칸은 비워도 돼요. 환경 탐구 내용은 클래스 저널 메뉴에서 제출해 주세요.';
+        field.append(help);
+        input.setAttribute('aria-describedby', help.id);
+      }
+      field.append(input);
       answers.append(field);
       entries.push({ activity, checkbox, field, input });
     });
@@ -84,9 +92,9 @@
         entries[0].checkbox.focus();
         return;
       }
-      const empty = selected.find(entry => !entry.input.value.trim());
+      const empty = selected.find(entry => entry.input.required && !entry.input.value.trim());
       if (empty) {
-        announce('선택한 활동의 내용을 모두 작성해 주세요.', true);
+        announce(`${empty.activity} 활동 내용을 작성해 주세요.`, true);
         empty.input.focus();
         return;
       }

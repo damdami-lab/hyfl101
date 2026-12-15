@@ -1,5 +1,8 @@
+const classroomActivity = '학급 자율활동';
+
 const evaluationActivities = {
   autonomy: [
+    classroomActivity,
     '고전 깊이 읽기',
     '교내 도서관 과거제',
     '문화제',
@@ -25,6 +28,9 @@ const evaluationActivities = {
     '진로탐색특강',
     '사이언스360',
   ],
+  isContentOptional(kind, activity) {
+    return kind === 'autonomy' && activity === classroomActivity;
+  },
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = evaluationActivities;

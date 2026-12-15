@@ -12,6 +12,7 @@ const answerKeys = new Map([
 const validationMessages = new Map([
   ['journal', '이름과 네 문항을 확인해 주세요.'],
   ['contribution', '이름과 세 문항을 확인해 주세요.'],
+  ['autonomy', '이름과 활동 선택을 확인하고, 내용 작성이 필요한 활동의 내용을 적어 주세요.'],
 ]);
 const requestIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const prefixes = new Map([
@@ -22,7 +23,7 @@ const prefixes = new Map([
 ]);
 const activityLimit = 4;
 
-const isAnswer = value => typeof value === 'string' && value.length <= 3000 && !!value.trim();
+const isAnswer = (value, optional = false) => typeof value === 'string' && value.length <= 3000 && (optional || !!value.trim());
 
 function submissionContent(kind, body) {
   const keys = answerKeys.get(kind);
@@ -36,10 +37,11 @@ function submissionContent(kind, body) {
   const allowed = evaluationActivities[kind];
   const contentByActivity = new Map();
   for (const entry of activities) {
-    if (!allowed.includes(entry?.activity) || !isAnswer(entry?.content) || contentByActivity.has(entry.activity)) {
-      return null;
-    }
-    contentByActivity.set(entry.activity, entry.content.trim());
+    const activity = entry?.activity;
+    const optional = evaluationActivities.isContentOptional(kind, activity);
+    const content = entry?.content ?? '';
+    if (!allowed.includes(activity) || !isAnswer(content, optional) || contentByActivity.has(activity)) return null;
+    contentByActivity.set(activity, content.trim());
   }
   return {
     activities: allowed.filter(activity => contentByActivity.has(activity))
