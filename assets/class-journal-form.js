@@ -69,5 +69,5 @@
   }
 
   bindForm('journal', '클래스 저널', 'journalForm', 'journalStart');
-  bindForm('contribution', '학급 기여 돌아보기', 'contributionForm', 'contributionStart');
+  bindForm('contribution', '학급생활 기록', 'contributionForm', 'contributionStart');
 })();

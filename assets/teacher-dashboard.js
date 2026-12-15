@@ -7,7 +7,7 @@
   const assignmentStatus = document.getElementById('dashboardAssignmentStatus');
   const exportStatus = document.getElementById('dashboardExportStatus');
   const labels = {
-    contribution: '학급 기여 돌아보기',
+    contribution: '학급생활 기록',
     autonomy: '자율활동',
     career: '진로활동',
     classics: '고전 깊이 읽기',
