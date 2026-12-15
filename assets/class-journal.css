@@ -402,3 +402,14 @@
 @media (max-width: 580px) {
   .class-evaluation-choice-grid { grid-template-columns: 1fr; }
 }
+
+[data-student-locked] { display: none !important; }
+.student-submission-access [data-student-sign-in] > p { margin-bottom: 12px; }
+.student-submission-access [data-signed-in-student] { font-weight: 700; }
+.student-submission-access [data-retry-record] { margin-top: 8px; }
+.student-submission-access [data-new-pin] { border: 0; padding: 0; margin: 12px 0; }
+.student-submission-access [data-new-pin] legend { font-size: 1rem; font-weight: 700; }
+.student-submission-access [data-cancel-pin] {
+  margin: 8px 0 0 8px; color: var(--journal-green); text-decoration: underline;
+  background: none; border: 0; font: inherit; cursor: pointer;
+}

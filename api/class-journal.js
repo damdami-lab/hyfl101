@@ -1,10 +1,9 @@
 import { BlobError, put } from '@vercel/blob';
-import { contributionPrefix, evaluationPrefix, journalPrefix, readSubmission, readSubmissionPage } from '../lib/class-submissions.js';
+import { contributionPrefix, evaluationPrefix, journalPrefix, readAllSubmissions, readSubmission, readSubmissionPage } from '../lib/class-submissions.js';
 import { teacherAuthorized } from '../lib/teacher-session.js';
-import classRoster from '../assets/class-roster.js';
+import { getStudentSession } from '../lib/student-session.js';
 import evaluationActivities from '../assets/self-evaluation-activities.js';
 
-const studentNumbers = new Set(classRoster.filter(({ num }) => num !== '10130').map(({ num }) => num));
 const answerKeys = new Map([
   ['journal', ['startingPoint', 'question', 'analysis', 'conclusion']],
   ['contribution', ['situation', 'action', 'impact']],
@@ -49,11 +48,11 @@ function submissionContent(kind, body) {
   };
 }
 
-async function submit(req, res, token, kind) {
+async function submit(req, res, token, kind, studentNum) {
   const body = req.body ?? {};
-  const { studentNum, requestId } = body;
+  const { requestId } = body;
   const content = submissionContent(kind, body);
-  if (!studentNumbers.has(studentNum) || typeof requestId !== 'string' || !requestIdPattern.test(requestId) || !content) {
+  if (typeof requestId !== 'string' || !requestIdPattern.test(requestId) || !content) {
     const message = validationMessages.get(kind)
       ?? '이름과 활동 선택을 확인하고, 선택한 모든 활동의 내용을 작성해 주세요.';
     return res.status(400).json({ error: message });
@@ -103,6 +102,13 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       const kind = req.query?.kind ?? 'journal';
       if (!prefixes.has(kind)) return res.status(400).json({ error: '제출 종류를 확인해 주세요.' });
+      if (req.query?.scope === 'mine') {
+        const student = await getStudentSession(req, token);
+        if (!student) return res.status(401).json({ error: '학생 로그인이 필요해요.' });
+        const records = await readAllSubmissions(`${prefixes.get(kind)}${student.num}/`, token);
+        records.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt) || b.id.localeCompare(a.id));
+        return res.status(200).json({ submission: records[0] ?? null });
+      }
       return await readSubmissions(req, res, token, kind);
     }
     if (req.headers.origin && req.headers.origin !== `https://${req.headers.host}`) {
@@ -111,7 +117,10 @@ export default async function handler(req, res) {
     if (!req.headers['content-type']?.startsWith('application/json')) return res.status(415).end();
     const kind = req.body?.kind ?? 'journal';
     if (!prefixes.has(kind)) return res.status(400).json({ error: '제출 종류를 확인해 주세요.' });
-    return await submit(req, res, token, kind);
+    const student = await getStudentSession(req, token);
+    if (!student) return res.status(401).json({ error: '학생 로그인이 필요해요.' });
+    if (req.body?.studentNum !== student.num) return res.status(403).json({ error: '로그인한 본인의 글만 제출할 수 있어요.' });
+    return await submit(req, res, token, kind, student.num);
   } catch (error) {
     console.error('Class journal storage error', error.name);
     return res.status(502).json({ error: '저장 서비스에 연결하지 못했어요.' });

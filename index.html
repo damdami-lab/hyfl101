@@ -1000,7 +1000,7 @@
 .planner-student-row .ps-pct { font-size: 0.82rem; font-weight: 700; color: var(--primary); min-width: 36px; text-align: right; }
     
   </style>
-  <link rel="stylesheet" href="/assets/class-journal.css?v=3" />
+  <link rel="stylesheet" href="/assets/class-journal.css?v=4" />
 </head>
 <body class="class-site">
 
@@ -1056,14 +1056,10 @@
       </details>
       <button class="class-journal-button" type="button" id="contributionStart">학급생활 기록 작성하기 ↓</button>
     </article>
-    <form class="class-journal-card class-journal-form" id="contributionForm" autocomplete="off">
+    <form class="class-journal-card class-journal-form" id="contributionForm" data-student-locked autocomplete="off">
       <h3>학급생활 경험 제출</h3>
-      <p>본인 이름을 고르고 직접 겪은 일을 적어 주세요. 함께한 친구는 이름을 쓰지 않아도 돼요.</p>
+      <p>직접 겪은 일을 적어 주세요. 함께한 친구는 이름을 쓰지 않아도 돼요.</p>
       <fieldset disabled>
-        <div class="class-journal-field">
-          <label for="contributionStudent">이름 선택</label>
-          <select id="contributionStudent" name="studentNum" required><option value="">본인 이름을 선택하세요</option></select>
-        </div>
         <div class="class-journal-field">
           <label for="contributionSituation">1. 어떤 상황이었나요?</label>
           <p id="contributionSituationHelp">언제, 어떤 일이 있었는지와 우리 반이나 친구들에게 무엇이 필요했는지 적어 주세요.</p>
@@ -1108,14 +1104,10 @@
       </details>
       <button class="class-journal-button" type="button" id="journalStart">클래스 저널 작성하기 ↓</button>
     </article>
-    <form class="class-journal-card class-journal-form" id="journalForm" autocomplete="off">
+    <form class="class-journal-card class-journal-form" id="journalForm" data-student-locked autocomplete="off">
       <h3>내 클래스 저널</h3>
-      <p>본인 이름을 선택하고 네 문항을 작성해 개인 저널 한 편을 제출해 주세요.</p>
+      <p>네 문항을 작성해 개인 저널 한 편을 제출해 주세요.</p>
       <fieldset id="journalFields" disabled>
-        <div class="class-journal-field">
-          <label for="journalStudent">이름 선택</label>
-          <select id="journalStudent" name="studentNum" required><option value="">이름 또는 학번을 확인하세요</option></select>
-        </div>
         <div class="class-journal-field">
           <label for="journalStartingPoint">1. 출발점</label>
           <p id="journalStartingPointHelp">기억에 남은 카드, 규칙, 토론 중 하나를 고르고 그 장면이 왜 궁금했는지 써 주세요.</p>
@@ -1150,16 +1142,10 @@
       <button type="button" aria-pressed="true" aria-controls="evaluation-autonomy" data-evaluation-kind="autonomy">자율활동</button>
       <button type="button" aria-pressed="false" aria-controls="evaluation-career" data-evaluation-kind="career">진로활동</button>
     </div>
-    <form class="class-journal-card class-journal-form self-evaluation-form" id="evaluation-autonomy" data-evaluation-form="autonomy" autocomplete="off">
+    <form class="class-journal-card class-journal-form self-evaluation-form" id="evaluation-autonomy" data-evaluation-form="autonomy" data-student-locked autocomplete="off">
       <h3>자율활동 자기평가서</h3>
       <p>직접 참여한 자율활동을 최대 4개 골라 맡은 역할과 실제로 한 일, 배운 점이나 후속 활동을 적어 주세요. 클래스 저널을 포함하려면 <strong>학급 자율활동</strong>을 선택하세요. 이 항목은 담임 선생님이 작성하므로 내용 칸을 비워도 됩니다.</p>
       <fieldset data-evaluation-fields disabled>
-        <div class="class-journal-field">
-          <label for="evaluation-student-autonomy">이름 선택</label>
-          <select id="evaluation-student-autonomy" name="studentNum" required>
-            <option value="">본인 이름을 선택하세요</option>
-          </select>
-        </div>
         <fieldset class="class-evaluation-choices" aria-describedby="evaluation-count-autonomy">
           <legend>참여한 활동</legend>
           <p id="evaluation-count-autonomy" data-evaluation-count aria-live="polite">0개 선택 · 최대 4개</p>
@@ -1170,16 +1156,10 @@
       </fieldset>
       <p class="class-journal-status" data-evaluation-status role="status" aria-live="polite" tabindex="-1" hidden></p>
     </form>
-    <form class="class-journal-card class-journal-form self-evaluation-form" id="evaluation-career" data-evaluation-form="career" autocomplete="off" hidden>
+    <form class="class-journal-card class-journal-form self-evaluation-form" id="evaluation-career" data-evaluation-form="career" data-student-locked autocomplete="off" hidden>
       <h3>진로활동 자기평가서</h3>
       <p>직접 참여한 진로활동을 최대 4개 골라 주세요. 고른 활동마다 맡은 역할과 실제로 한 일, 배운 점이나 후속 활동을 적어 주세요.</p>
       <fieldset data-evaluation-fields disabled>
-        <div class="class-journal-field">
-          <label for="evaluation-student-career">이름 선택</label>
-          <select id="evaluation-student-career" name="studentNum" required>
-            <option value="">본인 이름을 선택하세요</option>
-          </select>
-        </div>
         <fieldset class="class-evaluation-choices" aria-describedby="evaluation-count-career">
           <legend>참여한 활동</legend>
           <p id="evaluation-count-career" data-evaluation-count aria-live="polite">0개 선택 · 최대 4개</p>
@@ -1955,8 +1935,45 @@ window.addEventListener('hashchange', syncPageWithHash);
 syncPageWithHash();
 loadCoverPhoto();
 </script>
-<script defer src="/assets/class-journal-form.js?v=3"></script>
+<template id="studentSubmissionAccess">
+  <section class="class-journal-card student-submission-access" aria-label="학생 로그인">
+    <form data-student-sign-in>
+      <h3>학생 로그인</h3>
+      <p>본인 이름과 비밀번호를 입력하세요. 처음 로그인할 때는 초기 비밀번호가 1234예요.</p>
+      <div class="class-journal-field">
+        <label for="submissionLoginName">이름 선택</label>
+        <select id="submissionLoginName" name="studentNum" autocomplete="username" required><option value="">본인 이름을 선택하세요</option></select>
+      </div>
+      <div class="class-journal-field" data-current-pin>
+        <label for="submissionLoginPin">비밀번호</label>
+        <input id="submissionLoginPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required />
+      </div>
+      <fieldset data-new-pin hidden disabled>
+        <legend>새 비밀번호 설정</legend>
+        <p>다음부터 사용할 숫자 네 자리를 정해 주세요.</p>
+        <div class="class-journal-field">
+          <label for="submissionNewPin">새 비밀번호</label>
+          <input id="submissionNewPin" name="newPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required />
+        </div>
+        <div class="class-journal-field">
+          <label for="submissionPinConfirm">새 비밀번호 확인</label>
+          <input id="submissionPinConfirm" name="confirmation" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required />
+        </div>
+      </fieldset>
+      <button type="submit" class="class-journal-button">로그인</button>
+      <button type="button" data-cancel-pin hidden>다른 이름으로 로그인</button>
+    </form>
+    <div data-student-sign-out hidden>
+      <p data-signed-in-student></p>
+      <button type="button" class="class-journal-button">로그아웃</button>
+    </div>
+    <p data-access-status class="class-journal-status" role="status" tabindex="-1" hidden></p>
+    <button type="button" class="class-journal-button" data-retry-record hidden>제출 내용 다시 불러오기</button>
+  </section>
+</template>
+<script defer src="/assets/student-submissions.js"></script>
+<script defer src="/assets/class-journal-form.js?v=4"></script>
 <script defer src="/assets/self-evaluation-activities.js?v=2"></script>
-<script defer src="/assets/self-evaluation-form.js?v=2"></script>
+<script defer src="/assets/self-evaluation-form.js?v=3"></script>
 </body>
 </html>
