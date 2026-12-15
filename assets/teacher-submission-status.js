@@ -1,14 +1,13 @@
 (() => {
   const categories = {
     contribution: '학급생활 기록',
-    autonomy: '자율활동', career: '진로활동', classics: '고전 깊이 읽기', journal: '클래스 저널',
+    autonomy: '자율활동', career: '진로활동', journal: '클래스 저널',
   };
   const labels = {
     loading: '확인 중', unavailable: '확인 불가', submitted: '제출', missing: '미제출',
-    partial: '일부 제출', unassigned: '과제 없음',
   };
   const kinds = Object.keys(categories);
-  const incomplete = cell => cell.state === 'missing' || cell.state === 'partial';
+  const incomplete = cell => cell.state === 'missing';
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -17,16 +16,10 @@
     return node;
   }
 
-  function statusCell(kind, source, student, assignment) {
+  function statusCell(source, student) {
     if (source === undefined) return { state: 'loading' };
     if (source === null) return { state: 'unavailable' };
-    if (kind !== 'classics') return { state: source.includes(student) ? 'submitted' : 'missing' };
-
-    const assignments = assignment ? [assignment] : source;
-    if (!assignments.length) return { state: 'unassigned' };
-    const count = assignments.filter(task => task.submitted.includes(student)).length;
-    const state = count === assignments.length ? 'submitted' : count ? 'partial' : 'missing';
-    return { state, detail: `${count}/${assignments.length} 제출` };
+    return { state: source.includes(student) ? 'submitted' : 'missing' };
   }
 
   window.createDashboardSubmissionStatus = (students, openStudent) => {
@@ -34,7 +27,6 @@
     const filter = document.getElementById('dashboardStatusFilter');
     const refresh = document.getElementById('dashboardStatusRefresh');
     const message = document.getElementById('dashboardStatusMessage');
-    const classicsOptions = document.getElementById('dashboardClassicsOptions');
     const counters = document.querySelectorAll('[data-missing-count]');
     let selected = '';
     let sources;
@@ -66,7 +58,6 @@
         const badge = element('span', labels[cell.state], 'dashboard-status-badge');
         badge.dataset.status = cell.state;
         td.append(badge);
-        if (cell.detail) td.append(element('small', cell.detail, 'dashboard-status-detail'));
         row.append(td);
       }
       return row;
@@ -74,22 +65,20 @@
 
     function render() {
       const choice = filter.value;
-      const assignment = sources?.classics?.find(task => choice === `classics:${task.id}`);
       const rows = students.map(student => ({
         student,
-        cells: Object.fromEntries(kinds.map(kind => [kind, statusCell(kind, sources?.[kind], student.num, assignment)])),
+        cells: Object.fromEntries(kinds.map(kind => [kind, statusCell(sources?.[kind], student.num)])),
       }));
       const shown = rows.filter(({ cells }) => {
         if (choice === 'all') return true;
         if (choice === 'missing') return Object.values(cells).some(incomplete);
-        return incomplete(cells[assignment ? 'classics' : choice]);
+        return incomplete(cells[choice]);
       });
       roster.replaceChildren(...shown.map(({ student, cells }) => renderStudent(student, cells)));
       for (const counter of counters) {
         const kind = counter.dataset.missingCount;
         const count = rows.filter(({ cells }) => incomplete(cells[kind])).length;
-        const prefix = kind === 'classics' && assignment ? `${assignment.session}차시 · ` : '';
-        counter.textContent = sources?.[kind] ? `${prefix}미제출 ${count}명` : '';
+        counter.textContent = sources?.[kind] ? `미제출 ${count}명` : '';
       }
       if (!sources) {
         message.textContent = '제출 현황을 불러오고 있어요.';
@@ -106,18 +95,6 @@
       message.dataset.error = String(!!unavailable.length);
       const count = choice === 'all' ? `전체 ${students.length}명` : `${students.length}명 중 ${shown.length}명 표시`;
       message.textContent = unavailable.length ? `${count} · 확인 불가: ${unavailable.join(', ')}` : count;
-    }
-
-    function setSources(next) {
-      sources = next;
-      const currentFilter = filter.value;
-      const options = (sources.classics ?? []).map(task => new Option(
-        `${task.session}차시 · ${task.title} 미제출`, `classics:${task.id}`,
-      ));
-      classicsOptions.replaceChildren(...options);
-      classicsOptions.hidden = !options.length;
-      filter.value = Array.from(filter.options).some(option => option.value === currentFilter) ? currentFilter : 'all';
-      render();
     }
 
     async function load(force = false) {
@@ -144,11 +121,13 @@
         if (!status || !kinds.every(kind => status[kind] === null || Array.isArray(status[kind]))) {
           throw new Error('Invalid status response');
         }
-        setSources(status);
+        sources = status;
+        render();
         loadedAt = Date.now();
       } catch {
         if (current !== request) return;
-        setSources(Object.fromEntries(kinds.map(kind => [kind, null])));
+        sources = Object.fromEntries(kinds.map(kind => [kind, null]));
+        render();
       } finally {
         if (current === request) {
           refresh.disabled = false;

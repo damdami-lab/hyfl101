@@ -2,9 +2,6 @@
   const studentPicker = document.getElementById('dashboardStudent');
   const classStatus = window.createDashboardSubmissionStatus(STUDENTS, selectStudentFromTable);
   window.loadDashboardSubmissionStatus = classStatus.load;
-  const assignment = document.getElementById('dashboardAssignment');
-  const assignmentForm = document.getElementById('dashboardAssignmentForm');
-  const assignmentStatus = document.getElementById('dashboardAssignmentStatus');
   const exportStatus = document.getElementById('dashboardExportStatus');
   const labels = {
     contribution: '학급생활 기록',
@@ -22,7 +19,6 @@
     dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul',
   });
   let activityRequest;
-  let refreshSelectedStudent;
   let kind = 'all';
 
   function element(tag, text, className) {
@@ -36,12 +32,6 @@
     if (!value) return '';
     const date = new Date(value);
     return Number.isNaN(date.valueOf()) ? '' : dateFormat.format(date);
-  }
-
-  function status(node, message, error = false) {
-    node.hidden = false;
-    node.textContent = message;
-    node.dataset.error = String(error);
   }
 
   function addText(parent, label, value) {
@@ -106,13 +96,13 @@
       const id = String(task.id);
       const matches = byAssignment.get(id) ?? [];
       const title = classics ? `${task.session_num}차시 · ${task.title}` : task.title;
-      tasks.push(renderAssignment(task, title, matches, classics));
+      if (!classics || matches.length) tasks.push(renderAssignment(task, title, matches, classics));
       byAssignment.delete(id);
     }
     for (const [id, matches] of byAssignment) {
       tasks.push(renderAssignment({}, `과제 ${id}`, matches, classics));
     }
-    return tasks.length ? tasks : [element('p', '등록된 과제가 없어요.', 'dashboard-empty')];
+    return tasks.length ? tasks : [element('p', classics ? '보관된 제출물이 없어요.' : '등록된 과제가 없어요.', 'dashboard-empty')];
   }
 
   function renderAssignment(task, title, submissions, classics) {
@@ -204,7 +194,6 @@
     classStatus.selectStudent(num);
     if (!student) {
       activityRequest?.abort();
-      refreshSelectedStudent = undefined;
       dashStudent = null;
       document.getElementById('dashContent').replaceChildren(
         element('p', '학생 이름을 누르면 기본사항과 제출 내용을 볼 수 있어요.', 'dashboard-empty'),
@@ -227,7 +216,7 @@
     const refresh = element('button', '새로고침', 'dashboard-text-button');
     refresh.type = 'button';
     const output = element('div', '', 'dashboard-submissions');
-    refreshSelectedStudent = () => loadActivities(panel, student.num, controls, output, refresh);
+    const refreshSelectedStudent = () => loadActivities(panel, student.num, controls, output, refresh);
     refresh.addEventListener('click', refreshSelectedStudent);
     header.append(controls, refresh);
     panel.append(header, output);
@@ -250,53 +239,4 @@
       window.downloadClassActivity(button.dataset.dashboardExport, button, exportStatus);
     });
   }
-
-  document.getElementById('classicsOpenAssignment').addEventListener('click', () => {
-    showTab('home');
-    assignment.open = true;
-    assignmentForm.elements.sessionNum.focus();
-  });
-
-  assignmentForm.addEventListener('submit', async event => {
-    event.preventDefault();
-    const submit = assignmentForm.querySelector('button[type="submit"]');
-    if (submit.disabled) return;
-    const fields = new FormData(assignmentForm);
-    const title = fields.get('title').trim();
-    if (!title) {
-      status(assignmentStatus, '과제 제목을 입력해 주세요.', true);
-      return;
-    }
-    submit.disabled = true;
-    status(assignmentStatus, '과제를 등록하고 있어요.');
-    try {
-      const response = await fetch('/api/classics-assignment', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sessionNum: Number(fields.get('sessionNum')), title,
-          description: fields.get('description'), dueDate: fields.get('dueDate'),
-        }),
-        signal: AbortSignal.timeout(25000),
-      });
-      if (response.status === 401) {
-        window.location.replace('/teacher.html');
-        return;
-      }
-      const result = await response.json();
-      if (!response.ok) {
-        status(assignmentStatus, result.error || '과제 등록에 실패했어요.', true);
-        return;
-      }
-      assignmentForm.reset();
-      assignment.open = false;
-      status(assignmentStatus, '고전 깊이 읽기 과제가 학생 페이지에 등록됐어요.');
-      refreshSelectedStudent?.();
-      classStatus.load(true);
-    } catch {
-      status(assignmentStatus, '등록 여부를 확인하지 못했어요. 등록된 과제 목록을 확인해 주세요.', true);
-    } finally {
-      submit.disabled = false;
-    }
-  });
 })();

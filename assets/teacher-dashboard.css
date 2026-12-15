@@ -11,14 +11,11 @@
 .dashboard-layout .dashboard-card h2 { margin: 0 0 12px; }
 .dashboard-export-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .dashboard-export-buttons button,
-.dashboard-assignment-fields input,
-.dashboard-assignment-fields textarea,
 .dashboard-student-select select {
   min-width: 0;
   width: 100%;
 }
 .dashboard-export-buttons button,
-.dashboard-assignments summary,
 .dashboard-submission-filters button {
   background: #f5f5ed;
   border: 1px solid var(--border);
@@ -34,10 +31,7 @@
   cursor: pointer;
 }
 .dashboard-export-buttons button:hover,
-.dashboard-assignments summary:hover,
 .dashboard-submission-filters button:hover { background: var(--primary-pale); }
-.dashboard-assignments summary { display: list-item; }
-.dashboard-assignments details[open] summary { margin-bottom: 12px; }
 .dashboard-text-button {
   background: none;
   border: 0;
@@ -49,18 +43,7 @@
   text-underline-offset: 3px;
   padding: 7px 1px;
 }
-.dashboard-assignments > .dashboard-text-button { margin-top: 4px; }
-#classicsOpenAssignment { margin-bottom: 18px; }
-.dashboard-assignment-fields {
-  display: grid;
-  grid-template-columns: minmax(64px, .55fr) minmax(90px, 1.4fr) minmax(112px, 1fr);
-  gap: 9px;
-  margin-bottom: 10px;
-}
-.dashboard-assignment-fields label,
 .dashboard-student-select label { display: grid; gap: 3px; color: var(--primary); font-size: .79rem; font-weight: 700; }
-.dashboard-assignment-description { grid-column: 1 / -1; }
-.dashboard-assignment-fields textarea { min-height: 80px; resize: vertical; }
 .dashboard-student-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
 .dashboard-layout .dashboard-student-heading h2 { margin: 0; }
 .dashboard-student-select { display: flex; gap: 8px; align-items: center; }
@@ -105,9 +88,7 @@
 }
 .dashboard-status-badge[data-status="submitted"] { background: #dfece0; color: #26452c; }
 .dashboard-status-badge[data-status="missing"] { background: #f8e5e2; color: #8a2e26; }
-.dashboard-status-badge[data-status="partial"] { background: #f5ead3; color: #694b15; }
 .dashboard-status-badge[data-status="unavailable"] { background: #eee9fa; color: #594480; }
-.dashboard-status-detail { display: block; color: var(--text-muted); font-size: .68rem; }
 .dashboard-status-table .dashboard-status-empty { padding: 16px; color: var(--text-muted); }
 .dashboard-detail-heading { margin-top: 18px; }
 .dashboard-student-content { border: 1px solid var(--border); border-radius: 3px; }
@@ -147,8 +128,4 @@
   .dashboard-status-badge { padding-inline: 4px; }
   .dashboard-status-controls select { max-width: min(51vw, 250px); }
   .dashboard-record-tabs .dtab-btn { min-height: 38px; }
-}
-@media (max-width: 400px) {
-  .dashboard-assignment-fields { grid-template-columns: 75px minmax(0, 1fr); }
-  .dashboard-assignment-fields label:nth-child(3) { grid-column: 1 / -1; }
 }
