@@ -1,6 +1,6 @@
 import roster from '../assets/class-roster.js';
 import groups from '../assets/class-activity-groups.js';
-import { evaluationPrefix, journalPrefix, readAllSubmissions } from '../lib/class-submissions.js';
+import { contributionPrefix, evaluationPrefix, journalPrefix, readAllSubmissions } from '../lib/class-submissions.js';
 import { readClassicsArchive, readLegacyStudentAssignments } from '../lib/class-supabase-archive.js';
 import { teacherAuthorized } from '../lib/teacher-session.js';
 
@@ -26,6 +26,7 @@ export default async function handler(req, res) {
   if (!studentNumbers.has(studentNum)) return res.status(400).json({ error: '학생을 다시 선택해 주세요.' });
   const group = groups.findIndex(members => members.includes(studentNum)) + 1;
   const requests = {
+    contribution: readStudentSubmissions(contributionPrefix, studentNum),
     autonomy: readStudentSubmissions(evaluationPrefix('autonomy'), studentNum),
     career: readStudentSubmissions(evaluationPrefix('career'), studentNum),
     classics: readClassicsArchive(studentNum),

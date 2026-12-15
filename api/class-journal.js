@@ -1,14 +1,22 @@
 import { BlobError, put } from '@vercel/blob';
-import { evaluationPrefix, journalPrefix, readSubmission, readSubmissionPage } from '../lib/class-submissions.js';
+import { contributionPrefix, evaluationPrefix, journalPrefix, readSubmission, readSubmissionPage } from '../lib/class-submissions.js';
 import { teacherAuthorized } from '../lib/teacher-session.js';
 import classRoster from '../assets/class-roster.js';
 import evaluationActivities from '../assets/self-evaluation-activities.js';
 
 const studentNumbers = new Set(classRoster.filter(({ num }) => num !== '10130').map(({ num }) => num));
-const answerKeys = ['startingPoint', 'question', 'analysis', 'conclusion'];
+const answerKeys = new Map([
+  ['journal', ['startingPoint', 'question', 'analysis', 'conclusion']],
+  ['contribution', ['situation', 'action', 'impact']],
+]);
+const validationMessages = new Map([
+  ['journal', '이름과 네 문항을 확인해 주세요.'],
+  ['contribution', '이름과 세 문항을 확인해 주세요.'],
+]);
 const requestIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const prefixes = new Map([
   ['journal', journalPrefix],
+  ['contribution', contributionPrefix],
   ['autonomy', evaluationPrefix('autonomy')],
   ['career', evaluationPrefix('career')],
 ]);
@@ -17,9 +25,10 @@ const activityLimit = 4;
 const isAnswer = value => typeof value === 'string' && value.length <= 3000 && !!value.trim();
 
 function submissionContent(kind, body) {
-  if (kind === 'journal') {
-    if (!answerKeys.every(key => isAnswer(body.answers?.[key]))) return null;
-    return { answers: Object.fromEntries(answerKeys.map(key => [key, body.answers[key].trim()])) };
+  const keys = answerKeys.get(kind);
+  if (keys) {
+    if (!keys.every(key => isAnswer(body.answers?.[key]))) return null;
+    return { answers: Object.fromEntries(keys.map(key => [key, body.answers[key].trim()])) };
   }
 
   const { activities } = body;
@@ -43,8 +52,8 @@ async function submit(req, res, token, kind) {
   const { studentNum, requestId } = body;
   const content = submissionContent(kind, body);
   if (!studentNumbers.has(studentNum) || typeof requestId !== 'string' || !requestIdPattern.test(requestId) || !content) {
-    const message = kind === 'journal' ? '이름과 네 문항을 확인해 주세요.'
-      : '이름과 활동 선택을 확인하고, 선택한 모든 활동의 내용을 작성해 주세요.';
+    const message = validationMessages.get(kind)
+      ?? '이름과 활동 선택을 확인하고, 선택한 모든 활동의 내용을 작성해 주세요.';
     return res.status(400).json({ error: message });
   }
 

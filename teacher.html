@@ -493,6 +493,7 @@
               <select id="dashboardStatusFilter" class="slot-input">
                 <option value="all">전체 학생</option>
                 <option value="missing">미제출 항목이 있는 학생</option>
+                <option value="contribution">학급 기여 미제출</option>
                 <option value="autonomy">자율활동 미제출</option>
                 <option value="career">진로활동 미제출</option>
                 <option value="classics">고전 깊이 읽기 미제출</option>
@@ -508,6 +509,7 @@
               <thead>
                 <tr>
                   <th scope="col">학생</th>
+                  <th scope="col">학급 기여 <small data-missing-count="contribution"></small></th>
                   <th scope="col">자율활동 <small data-missing-count="autonomy"></small></th>
                   <th scope="col">진로활동 <small data-missing-count="career"></small></th>
                   <th scope="col">고전 깊이 읽기 <small data-missing-count="classics"></small></th>
@@ -2595,7 +2597,7 @@ async function uploadCoverPhoto(file) {
 <script defer src="/assets/teacher-home.js?v=2"></script>
 <script defer src="/assets/class-activity-download.js"></script>
 <script defer src="/assets/class-activity-groups.js"></script>
-<script defer src="/assets/teacher-submission-status.js"></script>
-<script defer src="/assets/teacher-dashboard.js?v=2"></script>
+<script defer src="/assets/teacher-submission-status.js?v=2"></script>
+<script defer src="/assets/teacher-dashboard.js?v=3"></script>
 </body>
 </html>

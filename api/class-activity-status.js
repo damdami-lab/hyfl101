@@ -1,5 +1,5 @@
 import roster from '../assets/class-roster.js';
-import { evaluationPrefix, journalPrefix, readSubmittingStudents } from '../lib/class-submissions.js';
+import { contributionPrefix, evaluationPrefix, journalPrefix, readSubmittingStudents } from '../lib/class-submissions.js';
 import { readClassicsSubmissionIndex } from '../lib/class-supabase-archive.js';
 import { teacherAuthorized } from '../lib/teacher-session.js';
 
@@ -39,6 +39,7 @@ export default async function handler(req, res) {
 
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   const requests = {
+    contribution: readBlobStatus(contributionPrefix, token),
     autonomy: readBlobStatus(evaluationPrefix('autonomy'), token),
     career: readBlobStatus(evaluationPrefix('career'), token),
     classics: readClassicsStatus(),

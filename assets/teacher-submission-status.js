@@ -1,5 +1,6 @@
 (() => {
   const categories = {
+    contribution: '학급 기여',
     autonomy: '자율활동', career: '진로활동', classics: '고전 깊이 읽기', journal: '클래스 저널',
   };
   const labels = {

@@ -7,16 +7,17 @@
   const assignmentStatus = document.getElementById('dashboardAssignmentStatus');
   const exportStatus = document.getElementById('dashboardExportStatus');
   const labels = {
+    contribution: '학급 기여 돌아보기',
     autonomy: '자율활동',
     career: '진로활동',
     classics: '고전 깊이 읽기',
     journal: '클래스 저널',
     legacy: '이전 과제',
   };
-  const questions = [
-    ['startingPoint', '출발점'], ['question', '탐구 질문'],
-    ['analysis', '조사와 해석'], ['conclusion', '나의 결론'],
-  ];
+  const questions = {
+    contribution: [['situation', '어떤 상황이었나요?'], ['action', '나는 무엇을 했나요?'], ['impact', '어떤 도움이 되었나요?']],
+    journal: [['startingPoint', '출발점'], ['question', '탐구 질문'], ['analysis', '조사와 해석'], ['conclusion', '나의 결론']],
+  };
   const dateFormat = new Intl.DateTimeFormat('ko-KR', {
     dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul',
   });
@@ -83,8 +84,8 @@
     return records.map((record, index) => {
       const label = index ? `이전 제출 ${index}` : '최신 제출';
       const { details, body } = submissionDetails(label, formatTime(record.submittedAt), !index);
-      const fields = category === 'journal'
-        ? questions.map(([key, question]) => [question, record.answers?.[key]])
+      const fields = questions[category]
+        ? questions[category].map(([key, question]) => [question, record.answers?.[key]])
         : (record.activities ?? []).map(({ activity, content }) => [activity, content]);
       for (const [title, value] of fields) addText(body, title, value);
       return details;

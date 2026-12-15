@@ -1007,6 +1007,7 @@
 <nav>
   <a class="nav-logo" href="#home"><span class="class-nav-mark" aria-hidden="true">1–1</span>1학년 1반</a>
   <div class="nav-links" id="navLinks">
+    <a href="#contribution" id="nav-contribution">학급 기여 돌아보기</a>
     <a href="#journal" id="nav-journal">클래스 저널</a>
     <a href="#counseling" id="nav-counseling">상담</a>
     <a href="#photos" id="nav-photos">사진</a>
@@ -1033,11 +1034,55 @@
       <span class="class-feature-arrow" aria-hidden="true">→</span>
     </a>
     <div class="class-home-grid">
+      <a class="class-home-card" href="#contribution"><strong>학급 기여 돌아보기</strong><span>올해 우리 반에 내가 보탠 일 제출하기</span></a>
       <a class="class-home-card" href="#counseling"><strong>상담</strong><span>선생님과 상담 예약하기</span></a>
       <a class="class-home-card" href="#photos"><strong>사진</strong><span>우리 반 사진 보관함</span></a>
       <a class="class-home-card" href="#classics"><strong>고전 깊이 읽기</strong><span>차시별 과제 확인·제출</span></a>
       <a class="class-home-card" href="#self-evaluation"><strong>자율·진로 자기평가서</strong><span>활동 선택·내용 제출</span></a>
     </div>
+  </div>
+</div>
+
+<div class="page" id="page-contribution">
+  <div class="page-header"><h2>학급 기여 돌아보기</h2><p>올해 우리 반에 내가 보탠 일</p></div>
+  <div class="class-journal-wrap">
+    <article class="class-journal-card">
+      <h3>올해 우리 반을 위해 내가 한 일은 무엇인가요?</h3>
+      <p>올해 1년 동안 교실에서 우리 반에 보탬이 되거나 반 친구들을 도운 경험을 떠올려 보세요. <strong>기억에 남는 구체적인 사건이나 장면 하나</strong>를 골라 어떤 상황에서 내가 무엇을 했고, 그 일이 어떤 도움이 되었는지 자세히 적어 주세요.</p>
+      <p>교실을 꾸준히 정리한 일, 빠진 친구가 수업 내용을 따라올 수 있도록 도운 일, 학급 행사 준비에서 의견을 모은 일도 좋아요. 꾸준히 한 일이라면 그중 기억에 남는 하루를 골라 써도 됩니다.</p>
+      <details class="class-journal-topics">
+        <summary>작성 예시</summary>
+        <p>문화제 준비 중에 역할별 준비 상황을 서로 잘 몰라 필요한 물건을 두 번 사 온 일이 있었어요. 저는 친구들에게 맡은 일과 준비 상황을 물어보고 칠판에 적었어요. 아직 담당자가 없는 일은 함께 확인해서 나눴어요. 그다음 날에는 친구들이 칠판을 보고 빠진 준비물을 챙겼고, 리허설을 시작하기 전에 준비를 마칠 수 있었어요.</p>
+      </details>
+      <button class="class-journal-button" type="button" id="contributionStart">학급 기여 돌아보기 작성하기 ↓</button>
+    </article>
+    <form class="class-journal-card class-journal-form" id="contributionForm" autocomplete="off">
+      <h3>나의 학급 기여 경험</h3>
+      <p>본인 이름을 고르고 직접 겪은 일을 적어 주세요. 함께한 친구는 이름을 쓰지 않아도 돼요. 담임 선생님이 행동특성 및 종합의견 작성에 참고합니다.</p>
+      <fieldset disabled>
+        <div class="class-journal-field">
+          <label for="contributionStudent">이름 선택</label>
+          <select id="contributionStudent" name="studentNum" required><option value="">본인 이름을 선택하세요</option></select>
+        </div>
+        <div class="class-journal-field">
+          <label for="contributionSituation">1. 어떤 상황이었나요?</label>
+          <p id="contributionSituationHelp">언제, 어떤 일이 있었는지와 우리 반이나 친구들에게 무엇이 필요했는지 적어 주세요.</p>
+          <textarea id="contributionSituation" name="situation" aria-describedby="contributionSituationHelp" maxlength="3000" required></textarea>
+        </div>
+        <div class="class-journal-field">
+          <label for="contributionAction">2. 나는 구체적으로 무엇을 했나요?</label>
+          <p id="contributionActionHelp">내가 한 말이나 행동, 맡은 역할, 친구들과 함께한 방법을 실제 순서대로 적어 주세요.</p>
+          <textarea id="contributionAction" name="action" aria-describedby="contributionActionHelp" maxlength="3000" required></textarea>
+        </div>
+        <div class="class-journal-field">
+          <label for="contributionImpact">3. 어떤 도움이 되었나요?</label>
+          <p id="contributionImpactHelp">내 행동 뒤 친구들의 반응이나 교실에서 달라진 점을 적어 주세요. 확인할 수 있는 변화가 없다면 그 일이 어떻게 마무리됐는지 알려 주세요.</p>
+          <textarea id="contributionImpact" name="impact" aria-describedby="contributionImpactHelp" maxlength="3000" required></textarea>
+        </div>
+        <button class="class-journal-button" type="submit">학급 기여 돌아보기 제출하기</button>
+      </fieldset>
+      <p class="class-journal-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+    </form>
   </div>
 </div>
 
@@ -1337,7 +1382,7 @@ function showToast(msg) {
     counseling: loadCounseling,
     photos: loadPhotos,
   };
-  const pageNames = ['home', 'journal', 'counseling', 'photos', 'classics', 'self-evaluation'];
+  const pageNames = ['home', 'journal', 'counseling', 'photos', 'classics', 'self-evaluation', 'contribution'];
   let activePage = null;
 
   function syncPageWithHash() {
@@ -1910,7 +1955,7 @@ window.addEventListener('hashchange', syncPageWithHash);
 syncPageWithHash();
 loadCoverPhoto();
 </script>
-<script defer src="/assets/class-journal-form.js"></script>
+<script defer src="/assets/class-journal-form.js?v=2"></script>
 <script defer src="/assets/self-evaluation-activities.js"></script>
 <script defer src="/assets/self-evaluation-form.js"></script>
 </body>
