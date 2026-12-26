@@ -1,7 +1,9 @@
-import { evaluationPrefix, journalPrefix, readAllSubmissions } from '../lib/class-submissions.js';
+import { contributionPrefix, evaluationPrefix, journalPrefix, readAllSubmissions } from '../lib/class-submissions.js';
 import { teacherAuthorized } from '../lib/teacher-session.js';
 import { activityNames, buildClassActivityWorkbook } from '../lib/class-activity-workbook.js';
 import { readClassicsArchive, readJournalArchive } from '../lib/class-supabase-archive.js';
+
+const answerSubmissionPrefixes = { contribution: contributionPrefix, journal: journalPrefix };
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
@@ -20,7 +22,7 @@ export default async function handler(req, res) {
     const token = process.env.BLOB_READ_WRITE_TOKEN;
     if (kind !== 'classics' && !token) throw new Error('Submission storage is not configured');
     const [submissions, archive] = await Promise.all([
-      kind === 'classics' ? [] : readAllSubmissions(kind === 'journal' ? journalPrefix : evaluationPrefix(kind), token),
+      kind === 'classics' ? [] : readAllSubmissions(answerSubmissionPrefixes[kind] ?? evaluationPrefix(kind), token),
       kind === 'journal' ? readJournalArchive() : kind === 'classics' ? readClassicsArchive() : undefined,
     ]);
     const file = await buildClassActivityWorkbook(kind, { submissions, archive });

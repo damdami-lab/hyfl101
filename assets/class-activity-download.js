@@ -4,6 +4,7 @@
     career: '진로활동',
     classics: '고전 깊이 읽기',
     journal: '클래스 저널',
+    contribution: '학급생활 기록',
   };
 
   window.downloadClassActivity = async function downloadClassActivity(kind, button, status, onSignIn) {
